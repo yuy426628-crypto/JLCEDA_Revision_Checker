@@ -16,7 +16,7 @@ node check.mjs examples/divider/base examples/divider/move goals/unchanged.json
 
 ## 目标验收表
 
-[观看 73 秒演示视频](demo/原理图改版检查演示.mp4) · [仅改阻值报告](evidence/reports/value.md) · [误接线报告](evidence/reports/miswire.md) · [移动元件报告](evidence/reports/move.md)
+[在线观看 73 秒演示](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/) · [下载 MP4](demo/原理图改版检查演示.mp4) · [仅改阻值报告](evidence/reports/value.md) · [误接线报告](evidence/reports/miswire.md) · [移动元件报告](evidence/reports/move.md)
 
 | 案例 | 对照目标 | 应观察到的结果 |
 |---|---|---|
