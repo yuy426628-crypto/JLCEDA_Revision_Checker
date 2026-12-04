@@ -76,6 +76,15 @@ function loadSheet(index) {
   return { file, docs, page: pages[0] };
 }
 
+// A rotated pin and its saved wire can differ by a few floating-point units
+// (e.g. 1455 vs 1454.9999999999998). Recover the nearby decimal coordinate only
+// at machine precision. Do not snap an intentional small gap to the EDA grid.
+function cleanCoordinate(value) {
+  const decimal = Math.round(value * 1e6) / 1e6;
+  const tolerance = Math.min(1e-9, 4 * Number.EPSILON * Math.max(1, Math.abs(value)));
+  return Math.abs(value - decimal) <= tolerance ? decimal : value;
+}
+
 // Pins and orthogonal wire vertices share a coordinate system. A bare crossing of
 // two segment interiors does not introduce a vertex or an electrical junction.
 class Connections {
@@ -87,6 +96,8 @@ class Connections {
 
   point(x, y) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('网络中有无效坐标');
+    x = cleanCoordinate(x);
+    y = cleanCoordinate(y);
     const key = x + ',' + y;
     if (!this.points.has(key)) {
       this.points.set(key, [x, y]);

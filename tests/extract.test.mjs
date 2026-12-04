@@ -64,3 +64,21 @@ test('线段内部相交保持独立，端点接在线段中间时形成连接',
   addPath('regression-junction', [200, 240, 210, 240]);
   assert.deepEqual(extractProject(index).nets.map(n => n.pins), [['R1.1', 'R1.2']]);
 });
+
+test('消除浮点尾差，保留真实的小间隙', t => {
+  const original = extractProject(resolve(root, 'examples', 'R1', 'A')).source;
+  const temp = mkdtempSync(join(tmpdir(), 'jlceda-pin-gap-'));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  cpSync(dirname(original), temp, { recursive: true });
+  const index = join(temp, basename(original));
+  const sheet = join(temp, 'sch', 'Schematic1', 'P1.esch2');
+  function addSegment(id, x1, x2) {
+    const head = JSON.stringify({ type: 'WIRE', id, ticket: 500 });
+    appendFileSync(sheet, '\n' + head + '||' + JSON.stringify({ dots: [[x1, 200, x2, 200]] }) + '|');
+  }
+  // Start one representable coordinate away from pin 1, stop short of pin 2.
+  addSegment('ulp-and-gap', 160.00000000000003, 199.99999999);
+  assert.deepEqual(extractProject(index).nets.map(n => n.pins).sort(), [['R1.1'], ['R1.2']]);
+  addSegment('bridge-gap', 199.99999999, 199.99999999999997);
+  assert.deepEqual(extractProject(index).nets.map(n => n.pins), [['R1.1', 'R1.2']]);
+});
