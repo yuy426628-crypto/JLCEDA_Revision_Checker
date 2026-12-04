@@ -1,0 +1,88 @@
+[
+  {
+    "version": "A",
+    "session": {
+      "sessionId": "8c8ef255-3c6c-47fd-a75f-c82a7d034d6f",
+      "renderId": 3,
+      "status": "alive",
+      "headless": true,
+      "origin": "cli",
+      "path": "D:\\Competitions\\JLCEDA_Revision_Checker\\examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+      "title": "MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6 | 嘉立创EDA(专业版) - V4.1.100"
+    },
+    "document": {
+      "documentType": 1,
+      "uuid": "8efa0dd31cb20e3e",
+      "tabId": "8efa0dd31cb20e3e@04932c98f724829694acb29684800286c1e5b547084d8fbc87fdc93eb1382651",
+      "parentProjectUuid": "04932c98f724829694acb29684800286c1e5b547084d8fbc87fdc93eb1382651"
+    },
+    "component": {
+      "primitiveId": "4fedfd35880618f7",
+      "primitiveType": "Component",
+      "x": 180,
+      "y": 200,
+      "rotation": 0,
+      "designator": "R1",
+      "name": "={Value}",
+      "net": "",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+      }
+    }
+  },
+  {
+    "version": "B",
+    "session": {
+      "sessionId": "10db11d3-be71-4451-87cd-78308a48593c",
+      "renderId": 4,
+      "status": "alive",
+      "headless": true,
+      "origin": "cli",
+      "path": "D:\\Competitions\\JLCEDA_Revision_Checker\\examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+      "title": "MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6 | 嘉立创EDA(专业版) - V4.1.100"
+    },
+    "document": {
+      "documentType": 1,
+      "uuid": "8efa0dd31cb20e3e",
+      "tabId": "8efa0dd31cb20e3e@c04977c85c87a9a578f9c3bbae1a1be9b3120882ec24d043e8cce974dd27f0ec",
+      "parentProjectUuid": "c04977c85c87a9a578f9c3bbae1a1be9b3120882ec24d043e8cce974dd27f0ec"
+    },
+    "component": {
+      "primitiveId": "4fedfd35880618f7",
+      "primitiveType": "Component",
+      "x": 180,
+      "y": 200,
+      "rotation": 0,
+      "designator": "R1",
+      "name": "={Value}",
+      "net": "",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+        "Type": "厚膜电阻",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "Value": "22kΩ"
+      }
+    }
+  }
+]

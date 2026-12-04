@@ -1,0 +1,96 @@
+{
+  "name": "MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6",
+  "owner_uuid": "a6487bd03524431ea3c65fe56b26ed36",
+  "creator_uuid": "a6487bd03524431ea3c65fe56b26ed36",
+  "created_at": "2026-12-04 18:23:23",
+  "updated_at": "2026-12-04 18:23:23",
+  "modifier_uuid": "a6487bd03524431ea3c65fe56b26ed36",
+  "content": "独立的 R1 改值与持久化验证工程",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "68c44111811687a6",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "c9deea11839bdf68": {
+        "uuid": "c9deea11839bdf68",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "f8abb0cdfcf5b953": {
+        "uuid": "f8abb0cdfcf5b953",
+        "name": "Schematic1",
+        "board": "c9deea11839bdf68",
+        "source": "",
+        "version": "1796379841215",
+        "updateTime": 1796379841215
+      }
+    },
+    "sheets": {
+      "8efa0dd31cb20e3e": {
+        "uuid": "8efa0dd31cb20e3e",
+        "title": "P1",
+        "schematic_uuid": "f8abb0cdfcf5b953",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796379841215",
+        "updateTime": 1796379841215
+      }
+    },
+    "pcbs": {
+      "77fa139da92a8f6b": {
+        "uuid": "77fa139da92a8f6b",
+        "title": "PCB1",
+        "board": "c9deea11839bdf68",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796379805362",
+        "updateTime": 1796379805362
+      }
+    },
+    "panels": {
+      "ad7972f8bfcdbf41": {
+        "uuid": "ad7972f8bfcdbf41",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "a6487bd03524431ea3c65fe56b26ed36"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "68c44111811687a6",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

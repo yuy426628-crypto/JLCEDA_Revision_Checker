@@ -1,0 +1,32 @@
+[
+  {
+    "readAt": "2026-12-04T18:28:01.8173988+08:00",
+    "projectPath": "D:\\Competitions\\JLCEDA_Revision_Checker\\examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+    "sessionId": "22f910d9-e5b7-463a-b3e3-9d27a37ff8c6",
+    "readback": {
+      "clientVersion": "4.1.100",
+      "projectUuid": "04932c98f724829694acb29684800286c1e5b547084d8fbc87fdc93eb1382651",
+      "page": "P1",
+      "pageUuid": "8efa0dd31cb20e3e",
+      "primitiveId": "4fedfd35880618f7",
+      "designator": "R1",
+      "field": "otherProperty.Value",
+      "rawValue": "10kΩ"
+    }
+  },
+  {
+    "readAt": "2026-12-04T18:28:09.0393146+08:00",
+    "projectPath": "D:\\Competitions\\JLCEDA_Revision_Checker\\examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+    "sessionId": "e19b03aa-b3c8-4645-a9b3-5ffce6675a4e",
+    "readback": {
+      "clientVersion": "4.1.100",
+      "projectUuid": "c04977c85c87a9a578f9c3bbae1a1be9b3120882ec24d043e8cce974dd27f0ec",
+      "page": "P1",
+      "pageUuid": "8efa0dd31cb20e3e",
+      "primitiveId": "4fedfd35880618f7",
+      "designator": "R1",
+      "field": "otherProperty.Value",
+      "rawValue": "22kΩ"
+    }
+  }
+]

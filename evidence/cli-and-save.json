@@ -1,0 +1,190 @@
+{
+  "editor_session": "7d5c7561-a682-47a4-a00e-ca863631c56c",
+  "doctor": {
+    "cli_executable": "D:\\Program Files\\lceda-pro\\lceda-pro.exe",
+    "doctor": {
+      "endpoint": "JLCEDAPro7577ad08",
+      "connected": true,
+      "bridgeVersion": "4.1.100.53085c8e",
+      "versionMatch": true,
+      "resultChannel": true
+    },
+    "invoke_tested": true,
+    "note": "只读调用链已连通；尚不代表绘图功能已通过实机验收。",
+    "probe": {
+      "answer": 42,
+      "is_client": true,
+      "editor_version": "4.1.100"
+    }
+  },
+  "create_project": {
+    "plan_id": "b4f276af1af88c5f05a89105",
+    "sha256": "5fb15eb941bd054a6d1d6235d524a092d50e7ed9b5a2018be0924a30e3a235ba",
+    "ok": true,
+    "steps": [
+      {
+        "index": 0,
+        "operation": "new_project",
+        "value": {
+          "created_project_uuid": "648546e84de2d96e8c416f07e67e13f4115d37563162179b8679756cda3da6d8",
+          "project": {
+            "itemType": "Project",
+            "uuid": "648546e84de2d96e8c416f07e67e13f4115d37563162179b8679756cda3da6d8",
+            "friendlyName": "MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6",
+            "name": "/MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6",
+            "teamUuid": "D:\\Rapid_access\\documents\\LCEDA-Pro\\projects",
+            "description": "独立的 R1 改值与持久化验证工程",
+            "data": [
+              {
+                "itemType": "Board",
+                "name": "Board1",
+                "schematic": {
+                  "itemType": "Schematic",
+                  "uuid": "f8abb0cdfcf5b953",
+                  "name": "Schematic1",
+                  "page": [],
+                  "parentProjectUuid": "648546e84de2d96e8c416f07e67e13f4115d37563162179b8679756cda3da6d8",
+                  "parentBoardName": "Board1"
+                },
+                "pcb": null,
+                "parentProjectUuid": "648546e84de2d96e8c416f07e67e13f4115d37563162179b8679756cda3da6d8"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "atomic": false,
+    "result_file": "D:\\Rapid_access\\documents\\EDA-Automation\\jlceda-mcp\\data\\results\\b4f276af1af88c5f05a89105.json",
+    "next": "读回图元/引脚、网表和 DRC。未显式包含 save_document 时，不声称已保存；EDA 也可能自动保存。"
+  },
+  "place_R1": {
+    "plan_id": "665b47508f717c0b00dc76e6",
+    "sha256": "53ed2f55aa5180e6d3fa6fe0bbd6973bb02ccfaddc3f56dc2875c969f9e5ac25",
+    "ok": true,
+    "steps": [
+      {
+        "index": 0,
+        "operation": "sch_add_component",
+        "value": {
+          "component": {
+            "primitiveId": "4fedfd35880618f7",
+            "primitiveType": "Component",
+            "x": 180,
+            "y": 200,
+            "rotation": 0,
+            "designator": "R1",
+            "name": "={Value}",
+            "net": "",
+            "otherProperty": {
+              "PCB Layer": "Default",
+              "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+              "Supplier Footprint": "0603",
+              "JLCPCB Part Class": "Basic Part",
+              "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+              "Type": "厚膜电阻",
+              "Value": "10kΩ",
+              "Tolerance": "±1%",
+              "Power(Watts)": "100mW",
+              "Voltage-Supply(Max)": "75V",
+              "Temperature Coefficient": "±100ppm/℃",
+              "Operating Temperature": "-55℃~+155℃",
+              "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+            }
+          },
+          "pins": [
+            {
+              "async": true,
+              "primitiveType": "ComponentPin",
+              "x": 200,
+              "y": 200,
+              "pinNumber": "2",
+              "pinName": "2",
+              "rotation": 0,
+              "pinLength": 10,
+              "pinColor": null,
+              "pinShape": "None",
+              "pinType": "IN",
+              "primitiveId": "4fedfd35880618f7-e3",
+              "otherProperty": {},
+              "noConnected": false
+            },
+            {
+              "async": true,
+              "primitiveType": "ComponentPin",
+              "x": 160,
+              "y": 200,
+              "pinNumber": "1",
+              "pinName": "1",
+              "rotation": 180,
+              "pinLength": 10,
+              "pinColor": null,
+              "pinShape": "None",
+              "pinType": "IN",
+              "primitiveId": "4fedfd35880618f7-e7",
+              "otherProperty": {},
+              "noConnected": false
+            }
+          ],
+          "coordinate_unit": "10mil"
+        }
+      },
+      {
+        "index": 1,
+        "operation": "save_document",
+        "value": {
+          "saved": true
+        }
+      }
+    ],
+    "atomic": false,
+    "result_file": "D:\\Rapid_access\\documents\\EDA-Automation\\jlceda-mcp\\data\\results\\665b47508f717c0b00dc76e6.json",
+    "next": "读回图元/引脚、网表和 DRC。未显式包含 save_document 时，不声称已保存；EDA 也可能自动保存。"
+  },
+  "save_B": {
+    "plan_id": "e6bfe3a1492606cbd1a62000",
+    "sha256": "f95557547e7c188246a4da0a98af877f148689cb0e1a4d55bfd1d51bf10bb539",
+    "ok": true,
+    "steps": [
+      {
+        "index": 0,
+        "operation": "sch_set_properties",
+        "value": {
+          "primitiveId": "4fedfd35880618f7",
+          "primitiveType": "Component",
+          "x": 180,
+          "y": 200,
+          "rotation": 0,
+          "designator": "R1",
+          "name": "={Value}",
+          "net": "",
+          "otherProperty": {
+            "PCB Layer": "Default",
+            "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+            "Supplier Footprint": "0603",
+            "JLCPCB Part Class": "Basic Part",
+            "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+            "Type": "厚膜电阻",
+            "Value": "22kΩ",
+            "Tolerance": "±1%",
+            "Power(Watts)": "100mW",
+            "Voltage-Supply(Max)": "75V",
+            "Temperature Coefficient": "±100ppm/℃",
+            "Operating Temperature": "-55℃~+155℃",
+            "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+          }
+        }
+      },
+      {
+        "index": 1,
+        "operation": "save_document",
+        "value": {
+          "saved": true
+        }
+      }
+    ],
+    "atomic": false,
+    "result_file": "D:\\Rapid_access\\documents\\EDA-Automation\\jlceda-mcp\\data\\results\\e6bfe3a1492606cbd1a62000.json",
+    "next": "读回图元/引脚、网表和 DRC。未显式包含 save_document 时，不声称已保存；EDA 也可能自动保存。"
+  }
+}

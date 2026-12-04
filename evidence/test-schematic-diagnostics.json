@@ -1,0 +1,69 @@
+{
+  "scope": "Original isolated test schematic after version B save",
+  "pins": {
+    "primitive_id": "4fedfd35880618f7",
+    "coordinate_unit": "10mil",
+    "pins": [
+      {
+        "primitiveId": "4fedfd35880618f7-e3",
+        "primitiveType": "ComponentPin",
+        "x": 200,
+        "y": 200,
+        "rotation": 0,
+        "otherProperty": {}
+      },
+      {
+        "primitiveId": "4fedfd35880618f7-e7",
+        "primitiveType": "ComponentPin",
+        "x": 160,
+        "y": 200,
+        "rotation": 180,
+        "otherProperty": {}
+      }
+    ]
+  },
+  "netlist": {
+    "name": "MCP_netlist.net",
+    "total_characters": 908,
+    "text": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nR1\r\nFOOTPRINT\r\nR0603\r\nPARTTYPE\r\n0603WAF1002T5E\r\nDESCRIPTION\r\n电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nComponent Kind\r\nStandard\r\nUnique ID\r\ngge1\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\n0603WAF1002T5E\r\nPCB Layer\r\nDefault\r\nSymbol\r\n0603WAF1002T5E\r\nDesignator\r\nR1\r\nLCSC Part Name\r\n厚膜电阻 10kΩ ±1% 100mW\r\nSupplier Part\r\nC25804\r\nManufacturer\r\nUNI-ROYAL(厚声)\r\nManufacturer Part\r\n0603WAF1002T5E\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html\r\nSupplier\r\nLCSC\r\n3D Model Title\r\nR0603\r\nType\r\n厚膜电阻\r\nValue\r\n22kΩ\r\nTolerance\r\n±1%\r\nPower(Watts)\r\n100mW\r\nVoltage-Supply(Max)\r\n75V\r\nTemperature Coefficient\r\n±100ppm/℃\r\nOperating Temperature\r\n-55℃~+155℃\r\nName\r\n22kΩ\r\nDescription\r\n电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\n\r\n*\r\n]\r\n",
+    "offset": 0,
+    "has_more": false
+  },
+  "drc": {
+    "passed": false,
+    "violation_count": 2,
+    "violations": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "4fedfd35880618f7",
+            "sheet": "8efa0dd31cb20e3e",
+            "name": "R1($1I2)"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN",
+        "primitives": [
+          {
+            "primitiveId": "4fedfd35880618f7-e3",
+            "sheet": "8efa0dd31cb20e3e",
+            "designator": "R1",
+            "name": "2"
+          },
+          {
+            "primitiveId": "4fedfd35880618f7-e7",
+            "sheet": "8efa0dd31cb20e3e",
+            "designator": "R1",
+            "name": "1"
+          }
+        ]
+      }
+    ],
+    "truncated": false,
+    "note": "No implicit save. DRC is not a functional or manufacturing approval."
+  }
+}

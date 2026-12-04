@@ -1,0 +1,200 @@
+{
+  "method": "Direct SHA256 and UTF-8 parsing of SCH_PAGE records. Match the unique Designator R1, its COMPONENT and ATTR records by parentId.",
+  "pathBase": "workspace",
+  "lineBase": 1,
+  "snapshots": {
+    "A": {
+      "projectIndex": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+      "files": [
+        {
+          "path": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\eprj3-intro.md",
+          "bytes": 5976,
+          "sha256": "aa51d38bb0c3cc0fe8270da65b63f16a3ee905c601212724ddbd289d5e06529b"
+        },
+        {
+          "path": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+          "bytes": 2530,
+          "sha256": "79586e4f10e6079d6fae7970afcc9bf526c8d4ce982ae733ce5e96ad83dfc61c"
+        },
+        {
+          "path": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\panel\\Panel1.epan2",
+          "bytes": 256,
+          "sha256": "001417fc5eafbcca5bf90f08599d88f1325cffbf336804c3ff3951b251524274"
+        },
+        {
+          "path": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\pcb\\PCB1.epcb2",
+          "bytes": 301,
+          "sha256": "fe58994ff59f39b07ad56843b333a258c281cd6b71201b12eecc3e93bb241d21"
+        },
+        {
+          "path": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\sch\\Schematic1\\P1.esch2",
+          "bytes": 106154,
+          "sha256": "11e20275a51e5f4d7a5821b691adc8512fb42a8f25b9b135400db12f32a2dbf3"
+        },
+        {
+          "path": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\sch\\Schematic1\\Schematic1.ecfg",
+          "bytes": 295,
+          "sha256": "1e457beb88272a9870bc11b1d8ace3f66e2d0484ae20b1bbc286d8260946bbc9"
+        }
+      ],
+      "pageFile": "examples\\R1\\A\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\sch\\Schematic1\\P1.esch2",
+      "pageUuid": "8efa0dd31cb20e3e",
+      "componentId": "4fedfd35880618f7",
+      "componentLine": 156,
+      "attributes": [
+        {
+          "attributeId": "1b5e2ad424a764f0",
+          "line": 158,
+          "parentId": "4fedfd35880618f7",
+          "key": "Device",
+          "value": "60b033dfa256dcd7"
+        },
+        {
+          "attributeId": "e27d569ac8469868",
+          "line": 163,
+          "parentId": "4fedfd35880618f7",
+          "key": "Designator",
+          "value": "R1"
+        },
+        {
+          "attributeId": "5c4dabe031d89a8e",
+          "line": 171,
+          "parentId": "4fedfd35880618f7",
+          "key": "Supplier Part",
+          "value": "C25804"
+        },
+        {
+          "attributeId": "b5cacc29817697a6",
+          "line": 173,
+          "parentId": "4fedfd35880618f7",
+          "key": "LCSC Part Name",
+          "value": "厚膜电阻 10kΩ ±1% 100mW"
+        },
+        {
+          "attributeId": "9df51d44ac3ba34d",
+          "line": 178,
+          "parentId": "4fedfd35880618f7",
+          "key": "Value",
+          "value": "10kΩ"
+        },
+        {
+          "attributeId": "d79e96e679435c1d",
+          "line": 184,
+          "parentId": "4fedfd35880618f7",
+          "key": "Description",
+          "value": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+        }
+      ],
+      "designatorRecord": "{\"type\":\"ATTR\",\"ticket\":204,\"id\":\"e27d569ac8469868\"}||{\"x\":170,\"y\":205,\"rotation\":0,\"color\":null,\"fontFamily\":null,\"fontSize\":null,\"fontWeight\":false,\"italic\":false,\"underline\":false,\"align\":null,\"value\":\"R1\",\"keyVisible\":null,\"valueVisible\":true,\"key\":\"Designator\",\"fillColor\":null,\"parentId\":\"4fedfd35880618f7\",\"zIndex\":2,\"locked\":false,\"yAxisDirection\":\"up\"}|",
+      "valueRecord": "{\"type\":\"ATTR\",\"ticket\":226,\"id\":\"9df51d44ac3ba34d\"}||{\"x\":null,\"y\":null,\"rotation\":null,\"color\":null,\"fontFamily\":null,\"fontSize\":null,\"fontWeight\":null,\"italic\":null,\"underline\":null,\"align\":null,\"value\":\"10kΩ\",\"keyVisible\":null,\"valueVisible\":null,\"key\":\"Value\",\"fillColor\":null,\"parentId\":\"4fedfd35880618f7\",\"zIndex\":24,\"yAxisDirection\":\"up\"}|",
+      "embeddedDevice": {
+        "uuid": "60b033dfa256dcd7",
+        "line": 118,
+        "model": "0603WAF1002T5E",
+        "attributes": {
+          "Value": "10kΩ",
+          "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+          "Supplier Part": "C25804",
+          "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW"
+        }
+      }
+    },
+    "B": {
+      "projectIndex": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+      "files": [
+        {
+          "path": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\eprj3-intro.md",
+          "bytes": 5976,
+          "sha256": "aa51d38bb0c3cc0fe8270da65b63f16a3ee905c601212724ddbd289d5e06529b"
+        },
+        {
+          "path": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6.eprj3",
+          "bytes": 2530,
+          "sha256": "525284dc8417c4f200f66aa5224512ca0c6281c2451132ac889ccf581a060a61"
+        },
+        {
+          "path": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\panel\\Panel1.epan2",
+          "bytes": 256,
+          "sha256": "001417fc5eafbcca5bf90f08599d88f1325cffbf336804c3ff3951b251524274"
+        },
+        {
+          "path": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\pcb\\PCB1.epcb2",
+          "bytes": 301,
+          "sha256": "fe58994ff59f39b07ad56843b333a258c281cd6b71201b12eecc3e93bb241d21"
+        },
+        {
+          "path": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\sch\\Schematic1\\P1.esch2",
+          "bytes": 106154,
+          "sha256": "a143a66e0cb27abe53c6e17554b0775ea3208633b4cbab84a53f722614cc69a9"
+        },
+        {
+          "path": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\sch\\Schematic1\\Schematic1.ecfg",
+          "bytes": 295,
+          "sha256": "1e457beb88272a9870bc11b1d8ace3f66e2d0484ae20b1bbc286d8260946bbc9"
+        }
+      ],
+      "pageFile": "examples\\R1\\B\\MCP-JLCEDA_Revision_Checker_R1_Test_20261204-07f3ffa6\\sch\\Schematic1\\P1.esch2",
+      "pageUuid": "8efa0dd31cb20e3e",
+      "componentId": "4fedfd35880618f7",
+      "componentLine": 156,
+      "attributes": [
+        {
+          "attributeId": "1b5e2ad424a764f0",
+          "line": 158,
+          "parentId": "4fedfd35880618f7",
+          "key": "Device",
+          "value": "60b033dfa256dcd7"
+        },
+        {
+          "attributeId": "e27d569ac8469868",
+          "line": 163,
+          "parentId": "4fedfd35880618f7",
+          "key": "Designator",
+          "value": "R1"
+        },
+        {
+          "attributeId": "5c4dabe031d89a8e",
+          "line": 171,
+          "parentId": "4fedfd35880618f7",
+          "key": "Supplier Part",
+          "value": "C25804"
+        },
+        {
+          "attributeId": "b5cacc29817697a6",
+          "line": 173,
+          "parentId": "4fedfd35880618f7",
+          "key": "LCSC Part Name",
+          "value": "厚膜电阻 10kΩ ±1% 100mW"
+        },
+        {
+          "attributeId": "9df51d44ac3ba34d",
+          "line": 178,
+          "parentId": "4fedfd35880618f7",
+          "key": "Value",
+          "value": "22kΩ"
+        },
+        {
+          "attributeId": "d79e96e679435c1d",
+          "line": 184,
+          "parentId": "4fedfd35880618f7",
+          "key": "Description",
+          "value": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+        }
+      ],
+      "designatorRecord": "{\"type\":\"ATTR\",\"ticket\":204,\"id\":\"e27d569ac8469868\"}||{\"x\":170,\"y\":205,\"rotation\":0,\"color\":null,\"fontFamily\":null,\"fontSize\":null,\"fontWeight\":false,\"italic\":false,\"underline\":false,\"align\":null,\"value\":\"R1\",\"keyVisible\":null,\"valueVisible\":true,\"key\":\"Designator\",\"fillColor\":null,\"parentId\":\"4fedfd35880618f7\",\"zIndex\":2,\"locked\":false,\"yAxisDirection\":\"up\"}|",
+      "valueRecord": "{\"type\":\"ATTR\",\"ticket\":237,\"id\":\"9df51d44ac3ba34d\"}||{\"x\":null,\"y\":null,\"rotation\":null,\"color\":null,\"fontFamily\":null,\"fontSize\":null,\"fontWeight\":null,\"italic\":null,\"underline\":null,\"align\":null,\"value\":\"22kΩ\",\"keyVisible\":null,\"valueVisible\":null,\"key\":\"Value\",\"fillColor\":null,\"parentId\":\"4fedfd35880618f7\",\"zIndex\":24,\"yAxisDirection\":\"up\"}|",
+      "embeddedDevice": {
+        "uuid": "60b033dfa256dcd7",
+        "line": 118,
+        "model": "0603WAF1002T5E",
+        "attributes": {
+          "Value": "10kΩ",
+          "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+          "Supplier Part": "C25804",
+          "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW"
+        }
+      }
+    }
+  },
+  "observation": "A 和 B 的 R1 位号与图元 ID 一致。B 的实例 Value 为 22kΩ，其库器件 C25804 及实例 Description 仍标示 10kΩ。本试验验证了实例阻值参数的持久化，未更换采购料号。"
+}
