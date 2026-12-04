@@ -1,0 +1,42 @@
+{
+  "indexFilename": "prompt-badge-4layer.eprj3",
+  "indexSHA256": "eba66527fe7da35f4ed1c98c41ff2b30c3366ef10e3890b9925cd1e041615cb3",
+  "sheetSHA256": "282c024d565a804a22b8c92c0f1447108290f558689336f4cdce88bf60fd7d75",
+  "revision": "84560a02a06ae3804fc7fb548f816f890463e947+R7-disconnected",
+  "clientVersion": "4.1.100",
+  "page": "P1",
+  "completeMatch": true,
+  "method": "Editor component/pin API and Protel2 export vs offline .esch2 extraction. Pin numbers absent from Protel2 are included as singleton groups.",
+  "rawNetlistSHA256": "009c2bfb807cf33d58c53923803a6b90320cb859519c194788d5496e2921bcce",
+  "exportedGroups": 74,
+  "exportedPins": 691,
+  "pinsAbsentFromExport": 26,
+  "explicitNamesChecked": 74,
+  "explicitNameDifferences": 0,
+  "checks": {
+    "components": {
+      "editorCount": 294,
+      "offlineCount": 294,
+      "editorSHA256": "5454f9cc37b9d86d635d10875a35f357722d59b182a59891d645eab98f93ed88",
+      "offlineSHA256": "5454f9cc37b9d86d635d10875a35f357722d59b182a59891d645eab98f93ed88",
+      "editorOnly": 0,
+      "offlineOnly": 0
+    },
+    "pins": {
+      "editorCount": 717,
+      "offlineCount": 717,
+      "editorSHA256": "5dd048d0b469cf5b395852d49dbe1b90710faf50582c98fc41950ab6da3672c1",
+      "offlineSHA256": "5dd048d0b469cf5b395852d49dbe1b90710faf50582c98fc41950ab6da3672c1",
+      "editorOnly": 0,
+      "offlineOnly": 0
+    },
+    "endpointGroups": {
+      "editorCount": 100,
+      "offlineCount": 100,
+      "editorSHA256": "1ba6ebb2c0fab9c70205504b984eefb159a06df7a2e64da4949d9a632d34e4bc",
+      "offlineSHA256": "1ba6ebb2c0fab9c70205504b984eefb159a06df7a2e64da4949d9a632d34e4bc",
+      "editorOnly": 0,
+      "offlineOnly": 0
+    }
+  }
+}

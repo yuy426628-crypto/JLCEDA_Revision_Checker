@@ -17,7 +17,7 @@ node check.mjs examples/capacitor/base examples/capacitor/changed goals/c1-1uf.j
 
 ## 目标验收表
 
-[在线观看 73 秒演示](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/) · [下载 MP4](demo/原理图改版检查演示.mp4) · [仅改阻值报告](evidence/reports/value.md) · [误接线报告](evidence/reports/miswire.md) · [移动元件报告](evidence/reports/move.md)
+[在线观看演示](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/) · [下载 MP4](demo/原理图改版检查演示.mp4) · [仅改阻值报告](evidence/reports/value.md) · [误接线报告](evidence/reports/miswire.md) · [移动元件报告](evidence/reports/move.md) · [电容改值报告](evidence/reports/capacitor.md)
 
 | 案例 | 对照目标 | 应观察到的结果 |
 |---|---|---|
@@ -33,6 +33,8 @@ node check.mjs examples/capacitor/base examples/capacitor/changed goals/c1-1uf.j
 需要回查图页时，在 `check.mjs` 后加 `--json`。报告内的 `before.components` 和 `after.components` 保留每个元件的位号、值、引脚和实例记录所在的图页行号；`nets` 列出各个电气分组。JSON 和 Markdown 使用同一判定结果及退出码。
 
 ## 适用范围与证据
+
+另在嘉立创公开的 Prompt Badge 工程上进行外部样例验证。离线提取的 294 个元件、717 个引脚和 98 个端点分组与独立编辑器参照一致。[大型工程验证、已修复问题与复现步骤](docs/公开工程验证.md)
 
 支持位号唯一的单页文件夹工程。示例中的分压电路包含 R1、R2 和 TP1，基准 OUT 网络由 R1.2、R2.1、TP1.1 构成。每个快照附有保存后从编辑器独立导出的 PROTEL 网表，可与检查器结果逐脚核对。PCB 布局、实物选型和多页层次连接超出首版范围。[基准网表](evidence/divider/base/editor.net)
 

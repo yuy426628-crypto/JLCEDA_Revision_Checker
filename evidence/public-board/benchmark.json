@@ -1,0 +1,605 @@
+{
+  "upstream": {
+    "url": "https://github.com/easyeda/using-easyeda-cli-to-design-pcb-with-ai",
+    "commit": "84560a02a06ae3804fc7fb548f816f890463e947",
+    "projectPath": "board/rev3-4layer",
+    "sheetPath": "sch/Schematic1/P1.esch2",
+    "sheetSha256": "6ed3b64d1b08b3db576a362b422436facc7264788edcd97d3e933894cb54024b"
+  },
+  "scope": "同一公开工程的受控改版，非独立盲测。11 例核验 R7、C10 的实例 Value；第 12 例将 R7 移离导线，人为注入双引脚断路。每例核对完整端点分组的预期变化及判定耗时；本脚本本身不独立证明基线拓扑正确性。",
+  "timing": {
+    "unit": "ms",
+    "protocol": "每个案例单次启动新的 Node CLI 进程，包括工程读取、比较、JSON 输出及进程开销",
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "unchangedInputFiles": 5,
+  "total": 12,
+  "passed": 12,
+  "cases": [
+    {
+      "id": "unchanged",
+      "edits": {},
+      "goal": {
+        "changes": []
+      },
+      "required": {
+        "verdict": "符合",
+        "expected": [],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "符合",
+        "expected": [],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "exitCode": 0,
+      "elapsedMs": 301,
+      "afterSheetSha256": "6ed3b64d1b08b3db576a362b422436facc7264788edcd97d3e933894cb54024b",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "resistor-only",
+      "edits": {
+        "R7": "22kΩ"
+      },
+      "goal": {
+        "changes": [
+          {
+            "designator": "R7",
+            "field": "Value",
+            "from": "10 kΩ",
+            "to": "22 kΩ"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "符合",
+        "expected": [
+          "R7"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "符合",
+        "expected": [
+          "R7 的 Value：\"10kΩ\" → \"22kΩ\"。"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "exitCode": 0,
+      "elapsedMs": 295,
+      "afterSheetSha256": "f55434e67f5e76b90c80ef4eda95efb997ae30a24f9c6bd78351d178c52137ea",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "capacitor-equivalent-target",
+      "edits": {
+        "C10": "0.22µF"
+      },
+      "goal": {
+        "changes": [
+          {
+            "designator": "C10",
+            "field": "Value",
+            "from": "0.1 µF",
+            "to": "220 nF"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "符合",
+        "expected": [
+          "C10"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "符合",
+        "expected": [
+          "C10 的 Value：\"100nF\" → \"0.22µF\"。"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "exitCode": 0,
+      "elapsedMs": 287,
+      "afterSheetSha256": "5084ecbd84216ffcaf75baee4f9b98d01293a5165ea6152e58dbc3285d5aaf01",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "two-intended-changes",
+      "edits": {
+        "R7": "22000Ω",
+        "C10": "220nF"
+      },
+      "goal": {
+        "changes": [
+          {
+            "designator": "R7",
+            "field": "Value",
+            "from": "10 kΩ",
+            "to": "22 kΩ"
+          },
+          {
+            "designator": "C10",
+            "field": "Value",
+            "from": "0.1 µF",
+            "to": "220 nF"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "符合",
+        "expected": [
+          "C10",
+          "R7"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "符合",
+        "expected": [
+          "C10 的 Value：\"100nF\" → \"220nF\"。",
+          "R7 的 Value：\"10kΩ\" → \"22000Ω\"。"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "exitCode": 0,
+      "elapsedMs": 303,
+      "afterSheetSha256": "b1c61063c0947881f3d012785fa2946d48de50b3885996c16e3ab7f8b42f736f",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "equivalent-notation",
+      "edits": {
+        "R7": "10000Ω",
+        "C10": "0.1μF"
+      },
+      "goal": {
+        "changes": []
+      },
+      "required": {
+        "verdict": "符合",
+        "expected": [],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "符合",
+        "expected": [],
+        "missing": [],
+        "extra": [],
+        "issues": []
+      },
+      "exitCode": 0,
+      "elapsedMs": 297,
+      "afterSheetSha256": "c4d61e165e99fd42b78ce6192d43a57cc7ef097bb4d8d73fa3df63a3c1e27233",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "missed-resistor",
+      "edits": {},
+      "goal": {
+        "changes": [
+          {
+            "designator": "R7",
+            "field": "Value",
+            "from": "10 kΩ",
+            "to": "22 kΩ"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [
+          "R7"
+        ],
+        "extra": [],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [
+          "R7 预期 \"10 kΩ\" → \"22 kΩ\"；实际 \"10kΩ\" → \"10kΩ\"。"
+        ],
+        "extra": [],
+        "issues": []
+      },
+      "exitCode": 1,
+      "elapsedMs": 299,
+      "afterSheetSha256": "6ed3b64d1b08b3db576a362b422436facc7264788edcd97d3e933894cb54024b",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "extra-capacitor",
+      "edits": {
+        "R7": "22kΩ",
+        "C10": "47nF"
+      },
+      "goal": {
+        "changes": [
+          {
+            "designator": "R7",
+            "field": "Value",
+            "from": "10 kΩ",
+            "to": "22 kΩ"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "偏离",
+        "expected": [
+          "R7"
+        ],
+        "missing": [],
+        "extra": [
+          "C10"
+        ],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "偏离",
+        "expected": [
+          "R7 的 Value：\"10kΩ\" → \"22kΩ\"。"
+        ],
+        "missing": [],
+        "extra": [
+          "C10 的 Value：\"100nF\" → \"47nF\"。"
+        ],
+        "issues": []
+      },
+      "exitCode": 1,
+      "elapsedMs": 308,
+      "afterSheetSha256": "798ae5b9eed7fbd5d65f48ca1127a99be929b16bddd6f5dec889b71f42239c12",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "wrong-capacitance",
+      "edits": {
+        "C10": "47nF"
+      },
+      "goal": {
+        "changes": [
+          {
+            "designator": "C10",
+            "field": "Value",
+            "from": "0.1 µF",
+            "to": "220 nF"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [
+          "C10"
+        ],
+        "extra": [
+          "C10"
+        ],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [
+          "C10 预期 \"0.1 µF\" → \"220 nF\"；实际 \"100nF\" → \"47nF\"。"
+        ],
+        "extra": [
+          "C10 的 Value：\"100nF\" → \"47nF\"。"
+        ],
+        "issues": []
+      },
+      "exitCode": 1,
+      "elapsedMs": 297,
+      "afterSheetSha256": "2fd9dabac64c571d2fb6beb3a51ca3848dbb3a95c9355339de82566e4411d4bb",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "wrong-baseline",
+      "edits": {
+        "R7": "22kΩ"
+      },
+      "goal": {
+        "changes": [
+          {
+            "designator": "R7",
+            "field": "Value",
+            "from": "4.7kΩ",
+            "to": "22 kΩ"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [
+          "R7"
+        ],
+        "extra": [
+          "R7"
+        ],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [
+          "R7 预期 \"4.7kΩ\" → \"22 kΩ\"；实际 \"10kΩ\" → \"22kΩ\"。"
+        ],
+        "extra": [
+          "R7 的 Value：\"10kΩ\" → \"22kΩ\"。"
+        ],
+        "issues": []
+      },
+      "exitCode": 1,
+      "elapsedMs": 299,
+      "afterSheetSha256": "f55434e67f5e76b90c80ef4eda95efb997ae30a24f9c6bd78351d178c52137ea",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "unclear-capacitance",
+      "edits": {
+        "R7": "22kΩ",
+        "C10": "104"
+      },
+      "goal": {
+        "changes": [
+          {
+            "designator": "R7",
+            "field": "Value",
+            "from": "10 kΩ",
+            "to": "22 kΩ"
+          },
+          {
+            "designator": "C10",
+            "field": "Value",
+            "from": "0.1 µF",
+            "to": "220 nF"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "证据不足",
+        "expected": [
+          "R7"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": [
+          "C10"
+        ]
+      },
+      "actual": {
+        "verdict": "证据不足",
+        "expected": [
+          "R7 的 Value：\"10kΩ\" → \"22kΩ\"。"
+        ],
+        "missing": [],
+        "extra": [],
+        "issues": [
+          "改后工程：C10 的 Value 缺失或单位不明，原始值为 \"104\"。"
+        ]
+      },
+      "exitCode": 2,
+      "elapsedMs": 302,
+      "afterSheetSha256": "5f877a898f6dc1413b9793e513b9ffcb3d3da5db8b9138954ce7f84f2dce0fa1",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "unclear-resistance",
+      "edits": {
+        "R7": "10000"
+      },
+      "goal": {
+        "changes": []
+      },
+      "required": {
+        "verdict": "证据不足",
+        "expected": [],
+        "missing": [],
+        "extra": [],
+        "issues": [
+          "R7"
+        ]
+      },
+      "actual": {
+        "verdict": "证据不足",
+        "expected": [],
+        "missing": [],
+        "extra": [],
+        "issues": [
+          "改后工程：R7 的 Value 缺失或单位不明，原始值为 \"10000\"。"
+        ]
+      },
+      "exitCode": 2,
+      "elapsedMs": 295,
+      "afterSheetSha256": "2db7476846c2c18141d4a552f04f39ea47097ac301cd399bccc44766dd56c063",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 98,
+        "expectedGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "actualGroupsSha256": "25ee55cb6aefe0ea5883941212601467b891b4aa53858bc92d312a9452ef3507",
+        "checks": []
+      },
+      "failedChecks": []
+    },
+    {
+      "id": "r7-open-circuit",
+      "edits": {},
+      "goal": {
+        "changes": []
+      },
+      "move": {
+        "designator": "R7",
+        "primitiveId": "32b149b6d21539a7",
+        "from": [
+          110,
+          640
+        ],
+        "to": [
+          -4000,
+          -4000
+        ],
+        "disconnected": [
+          {
+            "pin": "R7.1",
+            "formerNet": "3V3",
+            "formerPeer": "C10.1"
+          },
+          {
+            "pin": "R7.2",
+            "formerNet": "NRST",
+            "formerPeer": "U1.7"
+          }
+        ]
+      },
+      "required": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [],
+        "extra": [
+          "R7.1",
+          "R7.2",
+          "C10.1",
+          "U1.7"
+        ],
+        "issues": []
+      },
+      "actual": {
+        "verdict": "偏离",
+        "expected": [],
+        "missing": [],
+        "extra": [
+          "引脚 R7.1 的连接变化：3V3 → 单引脚。改前端点 [C10.1、C11.1、C12.1、C13.1、C14.1、C16.1、C17.1、C6.1、J2.1、R7.1、SW2.2、U1.1、U1.24、U1.36、U1.48、U1.9、U4.5、U5.5、U5.8]，改后端点 [R7.1]。",
+          "引脚 R7.2 的连接变化：NRST → 单引脚。改前端点 [C9.1、R7.2、SW1.2、U1.7]，改后端点 [R7.2]。",
+          "引脚 C10.1、C11.1、C12.1、C13.1、C14.1、C16.1、C17.1、C6.1、J2.1、SW2.2、U1.1、U1.24、U1.36、U1.48、U1.9、U4.5、U5.5、U5.8 所在的 3V3 网络成员发生变化。改前端点 [C10.1、C11.1、C12.1、C13.1、C14.1、C16.1、C17.1、C6.1、J2.1、R7.1、SW2.2、U1.1、U1.24、U1.36、U1.48、U1.9、U4.5、U5.5、U5.8]，改后端点 [C10.1、C11.1、C12.1、C13.1、C14.1、C16.1、C17.1、C6.1、J2.1、SW2.2、U1.1、U1.24、U1.36、U1.48、U1.9、U4.5、U5.5、U5.8]。",
+          "引脚 C9.1、SW1.2、U1.7 所在的 NRST 网络成员发生变化。改前端点 [C9.1、R7.2、SW1.2、U1.7]，改后端点 [C9.1、SW1.2、U1.7]。"
+        ],
+        "issues": []
+      },
+      "exitCode": 1,
+      "elapsedMs": 309,
+      "afterSheetSha256": "282c024d565a804a22b8c92c0f1447108290f558689336f4cdce88bf60fd7d75",
+      "topology": {
+        "beforeGroups": 98,
+        "afterGroups": 100,
+        "expectedGroupsSha256": "1ba6ebb2c0fab9c70205504b984eefb159a06df7a2e64da4949d9a632d34e4bc",
+        "actualGroupsSha256": "1ba6ebb2c0fab9c70205504b984eefb159a06df7a2e64da4949d9a632d34e4bc",
+        "checks": [
+          {
+            "pin": "R7.1",
+            "beforeNet": "3V3",
+            "checkedPeer": "C10.1",
+            "beforePins": 19,
+            "afterPins": [
+              "R7.1"
+            ],
+            "passed": true
+          },
+          {
+            "pin": "R7.2",
+            "beforeNet": "NRST",
+            "checkedPeer": "U1.7",
+            "beforePins": 4,
+            "afterPins": [
+              "R7.2"
+            ],
+            "passed": true
+          }
+        ]
+      },
+      "failedChecks": []
+    }
+  ]
+}
