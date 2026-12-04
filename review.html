@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工程核对 · 嘉立创 EDA 原理图改版检查器</title>
+  <link rel="stylesheet" href="./review.css">
+  <script type="module" src="./review-ui.mjs"></script>
+</head>
+<body>
+  <header class="sitebar">
+    <div class="shell">
+      <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>JLCEDA <span>改版检查器</span></a>
+      <nav aria-label="项目导航">
+        <a href="./index.html">演示视频</a>
+        <a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <h1>工程改版核对</h1>
+    <p class="intro">对照改版目标，核验元件参数、引脚连接和 PCB 焊盘网络。所选工程仅在浏览器内读取。</p>
+    <div class="workbench">
+      <section class="card setup" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">工程与目标</h2>
+        <form id="check-form">
+          <p class="hint">分别选择包含 <code>.eprj3</code> 索引及关联图页的完整文件夹。</p>
+          <label class="picker" for="before">
+            <span><strong>改版前工程</strong><span class="folder-caption" id="before-name">尚未选择</span></span>
+            <span class="pick-action">选择文件夹</span>
+            <input id="before" type="file" webkitdirectory multiple required>
+          </label>
+          <label class="picker" for="after">
+            <span><strong>改版后工程</strong><span class="folder-caption" id="after-name">尚未选择</span></span>
+            <span class="pick-action">选择文件夹</span>
+            <input id="after" type="file" webkitdirectory multiple required>
+          </label>
+          <label class="goal-label" for="goal">改版目标 <code>JSON</code></label>
+          <textarea id="goal" spellcheck="false" required aria-describedby="goal-help">{
+  "changes": [{
+    "designator": "R1",
+    "field": "Value",
+    "from": "10 kΩ",
+    "to": "22 kΩ"
+  }]
+}</textarea>
+          <p class="hint" id="goal-help">要求受检参数和连接保持一致时，填写 <code>{"changes":[]}</code>。</p>
+          <label class="option"><input type="checkbox" id="include-pcb"><span>同时核对 PCB 器件及焊盘网络</span></label>
+          <button class="run" id="run" type="submit">运行检查</button>
+          <p id="form-status" class="status" role="status"></p>
+        </form>
+        <div class="demo">
+          <button type="button" class="secondary" id="run-demo">运行分压电路示例</button>
+          <p class="hint">直接读取两版公开原理图，检查 R1 改值时是否出现额外改线。</p>
+          <p id="demo-status" class="status" role="status"></p>
+        </div>
+      </section>
+      <section class="card report" aria-labelledby="report-heading">
+        <header class="report-head">
+          <h2 id="report-heading">检查报告</h2>
+          <button type="button" class="secondary" id="download" disabled>下载 JSON</button>
+        </header>
+        <div class="examples">
+          <label for="case-picker">独立工程实测报告</label>
+          <div class="sample-actions">
+            <select id="case-picker" disabled><option value="">载入案例目录…</option></select>
+            <button class="secondary" id="show-case" type="button" disabled>查看案例</button>
+          </div>
+          <p id="sample-status" class="status" role="status"></p>
+        </div>
+        <div id="empty"><p>运行本地工程检查，或选择一个已保存的实测报告。</p></div>
+        <div id="output" hidden>
+          <div id="summary" class="summary" role="status">
+            <span id="verdict" class="verdict"></span><span id="source"></span>
+          </div>
+          <div class="search-row">
+            <label for="filter">查找证据</label>
+            <input id="filter" type="search" placeholder="输入位号、引脚或网络名">
+          </div>
+          <div id="sections"></div>
+        </div>
+      </section>
+    </div>
+    <noscript>此页面需要启用 JavaScript 才能读取工程并运行检查。</noscript>
+  </main>
+</body>
+</html>

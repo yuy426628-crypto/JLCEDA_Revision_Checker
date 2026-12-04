@@ -1,6 +1,12 @@
 # 嘉立创 EDA 原理图改版检查器
 
-学生或工程师改完原理图后，给出改前工程、改后工程和一份修改目标，即可检查指定的电阻或电容是否改对，以及其他元件参数或引脚连接是否被意外改动。程序输出中文 Markdown 报告，可选 JSON 供 CI 或其他程序读取。参赛赛道为工具生态赛道。[报名材料](报名材料.md) · [研发目标与验收指标](docs/银奖立项目标.md)
+硬件工程师改完原理图，准备把板交给下一位同事时，最容易漏掉哪一步？在本项目的四层板用例中，复位线上要求增加的 10 kΩ 上拉电阻已经出现在原理图，两脚也接对了，PCB 上却根本没有这颗器件。检查器从两个真实嘉立创 EDA 工程和一份改版目标，分别给出原理图结论、PCB 焊盘同步结论，并标出位号、网络和源文件行号。
+
+[打开浏览器工作台](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html) · [观看操作演示](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/) · [四层板改版案例与复现方法](docs/跨原理图与PCB验收.md) · [报名材料](报名材料.md)
+
+## 先看一个漏改案例
+
+在浏览器工作台选择「漏放器件 · 新增复位上拉 R301」并打开实测报告。位号 R301 的两只引脚分别接到 3V3 和 NRST，原理图目标符合，PCB 清单中找不到 R301，总结论为偏离。工作台也可以直接选择自己电脑上的两份工程目录，所有工程解析和对比均在浏览器本机完成。CLI 和网页共用同一套判定代码。[嘉立创编辑器独立读回](evidence/cross-domain/readbacks.json)
 
 ## 运行检查器
 
@@ -14,6 +20,8 @@ node check.mjs examples/capacitor/base examples/capacitor/changed goals/c1-1uf.j
 ```
 
 报告写到标准输出。在 PowerShell 7 中可在命令末尾加 `> report.md` 保存报告，随后用 `$LASTEXITCODE` 查看状态。退出码 0 为符合，1 为偏离，2 为证据不足或命令参数错误。使用 `node --test` 可运行自动验收和规则测试。
+
+两份工程均有已放置元件的 PCB 时，加 `--pcb` 可同时检查改版是否同步到板。目标除了阻容改值，还支持 `rewires` 指定已有引脚的起止网络、`additions` 指定一颗新电阻或电容的目标值和全部引脚网络。两类拓扑目标使用基准中可唯一识别的具名网络。程序同时比较其余受检引脚，检查有没有连带改错。[改接目标](goals/r7-swap.json) · [新增上拉目标](goals/r301-pullup.json)
 
 ## 目标验收表
 
@@ -36,7 +44,7 @@ node check.mjs examples/capacitor/base examples/capacitor/changed goals/c1-1uf.j
 
 另在嘉立创公开的 Prompt Badge 工程上进行外部样例验证。离线提取的 294 个元件、717 个引脚和 98 个端点分组与独立编辑器参照一致。[大型工程验证、已修复问题与复现步骤](docs/公开工程验证.md)
 
-支持位号唯一的单页文件夹工程。示例中的分压电路包含 R1、R2 和 TP1，基准 OUT 网络由 R1.2、R2.1、TP1.1 构成。每个快照附有保存后从编辑器独立导出的 PROTEL 网表，可与检查器结果逐脚核对。PCB 布局、实物选型和多页层次连接超出首版范围。[基准网表](evidence/divider/base/editor.net)
+支持位号唯一的单页文件夹工程，跨图板检查要求工程中只有一块板并能对应编号焊盘。分压样例的基准 OUT 网络由 R1.2、R2.1、TP1.1 构成。每个分压快照附有保存后从编辑器独立导出的 PROTEL 网表。PCB 核对覆盖焊盘的逻辑网络分配。物理铜箔连通性、DRC、多页层次网络和替代封装的异号映射还需另行核验。[分压基准网表](evidence/divider/base/editor.net) · [全板 719 个物理焊盘核验](evidence/public-board/verify-pcb.json)
 
 ## 复现 R1 读回试验
 

@@ -1,24 +1,38 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>嘉立创 EDA 原理图改版检查器 · 演示</title>
-<style>
-  :root { color-scheme: light; font-family: "Microsoft YaHei UI",system-ui,sans-serif; background:#f7f8f7; color:#192c2a }
-  main { max-width:64rem; margin:auto; padding:clamp(1rem,4vw,3rem) 1rem }
-  h1 { font-size:clamp(1.5rem,4vw,2.6rem); margin:0 }
-  p { line-height:1.75 }
-  video { display:block; width:100%; aspect-ratio:16/9; background:#11201e }
-  a { color:#00695d }
-</style>
-<main>
-  <h1>嘉立创 EDA 原理图改版检查器</h1>
-  <p>同一个 R1 改值目标，为什么一份工程符合、另一份偏离？在 1 分 56 秒的演示中，跟随真实分压电路定位测试点误接，核对 C1 的容值，再看公开工程中 R7 的两处断路。</p>
-  <video controls playsinline preload="metadata" aria-label="1 分 56 秒原理图改版检查演示">
-    <source src="demo/原理图改版检查演示.mp4" type="video/mp4">
-  </video>
-  <p><a href="demo/原理图改版检查演示.mp4">下载演示视频</a> ·
-    <a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker">查看源码、工程和复现命令</a></p>
-  <p>#嘉立创EDA AI生态热身赛</p>
-</main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>嘉立创 EDA 原理图改版检查器 · 工作台与演示</title>
+  <style>
+    :root { color-scheme:light; font-family:Inter,"Microsoft YaHei UI",system-ui,sans-serif; color:#1c312e; background:#f6f8f5 }
+    * { box-sizing:border-box } body { margin:0 } main,header nav,footer { width:min(100% - 2.4rem,64rem); margin:auto }
+    header { border-bottom:1px solid #d5dfda; background:white } nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:3.8rem }
+    nav strong { font-size:.95rem } a { color:#096450; text-underline-offset:.22em } a:focus-visible,summary:focus-visible { outline:3px solid #bf8310; outline-offset:4px }
+    main { padding:clamp(2rem,5vw,4.4rem) 0 1.4rem } h1 { font-size:clamp(2rem,4.8vw,3.5rem); margin:0; color:#123d34; letter-spacing:-.035em; line-height:1.2 }
+    h2 { font-size:clamp(1.2rem,2.7vw,1.65rem); margin:0 } p { line-height:1.8; max-width:49rem } .intro { font-size:1.06rem; margin:1rem 0 }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:1.2rem; margin:1.45rem 0 2.5rem } .primary { padding:.72rem 1.25rem; border-radius:5px; background:#12624e; color:white; text-decoration:none; font-weight:650 }
+    section { margin:2rem 0 } video { display:block; width:100%; aspect-ratio:16/9; border:1px solid #25463f; border-radius:5px; background:#101d1c; margin:.8rem 0 }
+    details { padding:1rem 0; border-block:1px solid #cbd8d1 } summary { cursor:pointer; font-weight:650 } footer { font-size:.85rem; color:#465d55; padding-bottom:2rem }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="项目导航"><strong>JLCEDA Revision Checker</strong><a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker">GitHub 源码</a></nav></header>
+  <main>
+    <h1>嘉立创 EDA 原理图改版检查器</h1>
+    <p class="intro">对照两版工程和改版目标，检查原理图改对了没有、PCB 是否跟上。选取本机目录即可逐脚核对，也可以直接浏览来自真实四层板的实测报告。</p>
+    <div class="actions"><a class="primary" href="review.html">进入工程核对工作台</a><a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker/blob/main/docs/跨原理图与PCB验收.md">复现四层板案例</a></div>
+    <section aria-labelledby="pcb"><h2 id="pcb">从原理图追到 PCB 焊盘</h2>
+      <p>原理图上新增的上拉电阻能否在板上找到？一个应接 3V3 的焊盘误接 GND 时，报告能定位到哪里？片中展示真实工程的输入、检查结果和编辑器复核证据。</p>
+      <video controls playsinline preload="metadata" poster="demo/PCB改版核对预览.png" aria-label="PCB 改版核对视频"><source src="demo/PCB改版核对.mp4" type="video/mp4"></video>
+      <a href="demo/PCB改版核对.mp4" download>下载 PCB 核对视频</a>
+    </section>
+    <details><summary>基础演示 · 阻容改值、误接线与图形移动</summary>
+      <p>用分压电路定位 TP1.1 误接，核对电容 C1 的读回值，再查看公开工程中 R7 的两处断路。</p>
+      <video controls playsinline preload="none" aria-label="原理图改版检查演示"><source src="demo/原理图改版检查演示.mp4" type="video/mp4"></video>
+      <a href="demo/原理图改版检查演示.mp4" download>下载原理图演示</a>
+    </details>
+  </main>
+  <footer>#嘉立创EDA AI生态热身赛</footer>
+</body>
 </html>
