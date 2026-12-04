@@ -1,0 +1,96 @@
+{
+  "name": "MCP-Capacitor_Value_Revision-76cba59a",
+  "owner_uuid": "a6487bd03524431ea3c65fe56b26ed36",
+  "creator_uuid": "a6487bd03524431ea3c65fe56b26ed36",
+  "created_at": "2026-12-04 19:10:45",
+  "updated_at": "2026-12-04 19:10:45",
+  "modifier_uuid": "a6487bd03524431ea3c65fe56b26ed36",
+  "content": "独立电容实例容值改版验证工程",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "eac0f668ee78ba23",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a59c61846f33dc1f": {
+        "uuid": "a59c61846f33dc1f",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "b539310f00d30d29": {
+        "uuid": "b539310f00d30d29",
+        "name": "Schematic1",
+        "board": "a59c61846f33dc1f",
+        "source": "",
+        "version": "1796382745089",
+        "updateTime": 1796382745089
+      }
+    },
+    "sheets": {
+      "5a5c500be588bcf6": {
+        "uuid": "5a5c500be588bcf6",
+        "title": "P1",
+        "schematic_uuid": "b539310f00d30d29",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796382745089",
+        "updateTime": 1796382745089
+      }
+    },
+    "pcbs": {
+      "69c61ca9912c4447": {
+        "uuid": "69c61ca9912c4447",
+        "title": "PCB1",
+        "board": "a59c61846f33dc1f",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796382646586",
+        "updateTime": 1796382646586
+      }
+    },
+    "panels": {
+      "bb368ae9cecfe1aa": {
+        "uuid": "bb368ae9cecfe1aa",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "a6487bd03524431ea3c65fe56b26ed36"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "eac0f668ee78ba23",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "editor": "4.1.100",
+  "source": "Each complete project independently reopened by absolute .eprj3 path using the official CLI. P1 -> component primitives -> unique C1 -> otherProperty.Value.",
+  "designator": "C1",
+  "property": "otherProperty.Value",
+  "reads": [
+    {
+      "version": "base",
+      "path": "D:\\Competitions\\JLCEDA_Revision_Checker\\examples\\capacitor\\base\\MCP-Capacitor_Value_Revision-76cba59a\\MCP-Capacitor_Value_Revision-76cba59a.eprj3",
+      "sessionId": "64e9c5e2-550d-4e37-9f57-8841214aca8c",
+      "projectUuid": "7e6e8aea320847e39acf9404145811f685565b47c53c741315a1dba109c63b82",
+      "pageUuid": "5a5c500be588bcf6",
+      "component": {
+        "primitiveId": "ffd38b7a7fdc0d4f",
+        "primitiveType": "Component",
+        "x": 500,
+        "y": 400,
+        "rotation": 0,
+        "designator": "C1",
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "PCB Layer": "Default",
+          "LCSC Part Name": "100nF ±10% 50V",
+          "Supplier Footprint": "0603",
+          "JLCPCB Part Class": "Basic Part",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html",
+          "Value": "100nF",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V",
+          "Temperature Coefficient": "X7R",
+          "Description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;"
+        }
+      },
+      "pins": {
+        "primitive_id": "ffd38b7a7fdc0d4f",
+        "coordinate_unit": "10mil",
+        "pins": [
+          {
+            "primitiveId": "ffd38b7a7fdc0d4f-e1",
+            "primitiveType": "ComponentPin",
+            "x": 480,
+            "y": 400,
+            "rotation": 180,
+            "otherProperty": {}
+          },
+          {
+            "primitiveId": "ffd38b7a7fdc0d4f-e7",
+            "primitiveType": "ComponentPin",
+            "x": 520,
+            "y": 400,
+            "rotation": 0,
+            "otherProperty": {}
+          }
+        ]
+      },
+      "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCC0603KRX7R9BB104\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCC0603KRX7R9BB104\r\nPCB Layer\r\nDefault\r\nName\r\n100nF\r\nDesignator\r\nC1\r\nSymbol\r\nCC0603KRX7R9BB104\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nManufacturer\r\nYAGEO(国巨)\r\nManufacturer Part\r\nCC0603KRX7R9BB104\r\nSupplier\r\nLCSC\r\nSupplier Part\r\nC14663\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html\r\nValue\r\n100nF\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\n\r\n*\r\n]\r\n",
+      "drc": {
+        "passed": false,
+        "violation_count": 1,
+        "violations": [
+          {
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "primitives": [
+              {
+                "primitiveId": "ffd38b7a7fdc0d4f-e1",
+                "sheet": "5a5c500be588bcf6",
+                "designator": "C1",
+                "name": "1"
+              },
+              {
+                "primitiveId": "ffd38b7a7fdc0d4f-e7",
+                "sheet": "5a5c500be588bcf6",
+                "designator": "C1",
+                "name": "2"
+              }
+            ]
+          }
+        ],
+        "truncated": false,
+        "note": "No implicit save. DRC is not a functional or manufacturing approval."
+      }
+    },
+    {
+      "version": "changed",
+      "path": "D:\\Competitions\\JLCEDA_Revision_Checker\\examples\\capacitor\\changed\\MCP-Capacitor_Value_Revision-76cba59a\\MCP-Capacitor_Value_Revision-76cba59a.eprj3",
+      "sessionId": "9f857541-adf3-4c2e-b926-09fd35886bd9",
+      "projectUuid": "fb75b6fd6653a82b68b449b92e8a8d91841c55f0396a1e79c8afe1bbb167712c",
+      "pageUuid": "5a5c500be588bcf6",
+      "component": {
+        "primitiveId": "ffd38b7a7fdc0d4f",
+        "primitiveType": "Component",
+        "x": 500,
+        "y": 400,
+        "rotation": 0,
+        "designator": "C1",
+        "name": "={Value}",
+        "net": "",
+        "otherProperty": {
+          "PCB Layer": "Default",
+          "LCSC Part Name": "100nF ±10% 50V",
+          "Supplier Footprint": "0603",
+          "JLCPCB Part Class": "Basic Part",
+          "Datasheet": "https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html",
+          "Tolerance": "±10%",
+          "Voltage Rating": "50V",
+          "Temperature Coefficient": "X7R",
+          "Description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+          "Value": "1µF"
+        }
+      },
+      "pins": {
+        "primitive_id": "ffd38b7a7fdc0d4f",
+        "coordinate_unit": "10mil",
+        "pins": [
+          {
+            "primitiveId": "ffd38b7a7fdc0d4f-e1",
+            "primitiveType": "ComponentPin",
+            "x": 480,
+            "y": 400,
+            "rotation": 180,
+            "otherProperty": {}
+          },
+          {
+            "primitiveId": "ffd38b7a7fdc0d4f-e7",
+            "primitiveType": "ComponentPin",
+            "x": 520,
+            "y": 400,
+            "rotation": 0,
+            "otherProperty": {}
+          }
+        ]
+      },
+      "netlist": "PROTEL NETLIST 2.0\r\n[\r\nDESIGNATOR\r\nC1\r\nFOOTPRINT\r\nC0603\r\nPARTTYPE\r\nCC0603KRX7R9BB104\r\nDESCRIPTION\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nComponent Kind\r\nStandard\r\nAdd into BOM\r\nyes\r\nConvert to PCB\r\nyes\r\nDevice\r\nCC0603KRX7R9BB104\r\nPCB Layer\r\nDefault\r\nName\r\n1µF\r\nDesignator\r\nC1\r\nSymbol\r\nCC0603KRX7R9BB104\r\nUnique ID\r\ngge1\r\nReuse Block\r\n\r\nGroup ID\r\n\r\nChannel ID\r\n\r\nManufacturer\r\nYAGEO(国巨)\r\nManufacturer Part\r\nCC0603KRX7R9BB104\r\nSupplier\r\nLCSC\r\nSupplier Part\r\nC14663\r\nLCSC Part Name\r\n100nF ±10% 50V\r\nSupplier Footprint\r\n0603\r\nJLCPCB Part Class\r\nBasic Part\r\nDatasheet\r\nhttps://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html\r\nTolerance\r\n±10%\r\nVoltage Rating\r\n50V\r\nTemperature Coefficient\r\nX7R\r\nDescription\r\n容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;\r\nValue\r\n1µF\r\n3D Model Title\r\nC0603_L1.6-W0.8-H0.8\r\n\r\n*\r\n]\r\n",
+      "drc": {
+        "passed": false,
+        "violation_count": 2,
+        "violations": [
+          {
+            "type": "warn",
+            "rule": "ATTRMATCHCODE",
+            "primitives": [
+              {
+                "primitiveId": "ffd38b7a7fdc0d4f",
+                "sheet": "5a5c500be588bcf6",
+                "name": "C1($1I2)"
+              }
+            ]
+          },
+          {
+            "type": "warn",
+            "rule": "CHECKFLOATPIN",
+            "primitives": [
+              {
+                "primitiveId": "ffd38b7a7fdc0d4f-e1",
+                "sheet": "5a5c500be588bcf6",
+                "designator": "C1",
+                "name": "1"
+              },
+              {
+                "primitiveId": "ffd38b7a7fdc0d4f-e7",
+                "sheet": "5a5c500be588bcf6",
+                "designator": "C1",
+                "name": "2"
+              }
+            ]
+          }
+        ],
+        "truncated": false,
+        "note": "No implicit save. DRC is not a functional or manufacturing approval."
+      }
+    }
+  ]
+}

@@ -109,3 +109,50 @@ test('部分提取失败不会误报删除，但还能保留已读到的改值',
   assert.deepEqual(absent.extra, []);
   assert.deepEqual(absent.missing, []);
 });
+
+function withCapacitor(value) {
+  const snapshot = structuredClone(base);
+  snapshot.components.push({ designator: 'C1', value, attributes: {}, pins: ['C1.1', 'C1.2'] });
+  snapshot.nets[1].pins.push('C1.1');
+  snapshot.nets[2].pins.push('C1.2');
+  return snapshot;
+}
+
+const capChange = { designator: 'C1', field: 'Value', from: '0.1 µF', to: '220 nF' };
+
+test('允许同时指定 R、C 的实值目标，并报告工程中的原始字符串', () => {
+  const before = withCapacitor('100nF');
+  const after = withCapacitor('0.220 μF');
+  after.components[0].value = '22kΩ';
+  const result = compareProjects(before, after, { changes: [...goal.changes, capChange] });
+  assert.equal(result.verdict, '符合');
+  assert.equal(result.expected.length, 2);
+  assert.ok(result.expected.some(entry => entry.includes('C1') && /100nF.*0\.220 μF/.test(entry)));
+});
+
+test('电容按法拉精确换算，不混淆 p、n、μ、m 与 M 的数量级', () => {
+  for (const [from, to] of [
+    ['4700pF', '4.7 nF'], ['100nF', '0.1uF'], ['1000 µF', '1mF'],
+    ['.001 F', '1 mF'], ['1000 fF', '1pF'], ['000.010000000000000001μF', '10000.000000000001pF']
+  ]) {
+    assert.equal(compareProjects(withCapacitor(from), withCapacitor(to), stable).verdict, '符合');
+  }
+  assert.equal(compareProjects(withCapacitor('1mF'), withCapacitor('1MF'), stable).verdict, '偏离');
+  assert.equal(compareProjects(withCapacitor('0.10000000000000001F'), withCapacitor('0.1F'), stable).verdict, '偏离');
+});
+
+test('电容漏改、额外改值可定位，等值目标和未知单位给出证据不足', () => {
+  const before = withCapacitor('100nF');
+  const missed = compareProjects(before, before, { changes: [capChange] });
+  assert.equal(missed.verdict, '偏离');
+  assert.match(missed.missing[0], /C1/);
+  const unexpected = compareProjects(before, withCapacitor('220nF'), stable);
+  assert.equal(unexpected.verdict, '偏离');
+  assert.match(unexpected.extra[0], /100nF.*220nF/);
+  for (const invalid of ['104', '22', '100 n', '0.1 μΩ', '', null, 0.000001]) {
+    const unknown = withCapacitor(invalid);
+    assert.equal(compareProjects(unknown, unknown, stable).verdict, '证据不足');
+    assert.equal(compareProjects(before, before, { changes: [{ ...capChange, from: invalid }] }).verdict, '证据不足');
+  }
+  assert.equal(compareProjects(before, before, { changes: [{ ...capChange, to: '100nF' }] }).verdict, '证据不足');
+});

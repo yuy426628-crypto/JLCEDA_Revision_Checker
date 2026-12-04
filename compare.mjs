@@ -1,31 +1,47 @@
 const has = (object, key) => Object.hasOwn(object, key);
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-const isResistor = designator => /^R\d+[A-Za-z]*$/i.test(designator);
 const siExponent = new Map([
   ['', 0], ['R', 0], ['k', 3], ['K', 3], ['M', 6], ['G', 9],
-  ['m', -3], ['u', -6], ['μ', -6], ['n', -9]
+  ['m', -3], ['u', -6], ['μ', -6], ['n', -9], ['p', -12], ['f', -15]
 ]);
 
-// Canonical decimal in ohms, retaining SI prefix case and avoiding roundoff.
-function resistance(raw) {
-  if (typeof raw !== 'string') return null;
-  const text = raw.normalize('NFKC').trim();
-  const marked = /^(\d*)([RkKMmG])(\d+)$/.exec(text);
-  let digits, scale;
-  if (marked) {
-    digits = marked[1] + marked[3];
-    scale = siExponent.get(marked[2]) - marked[3].length;
-  } else {
-    const match = /^(\d+(?:\.\d+)?|\.\d+)\s*([RkKMmGuμn]?)\s*(Ω|[Oo][Hh][Mm][Ss]?)?$/.exec(text);
-    if (!match || !(match[2] || match[3])) return null;
-    const [whole, fraction = ''] = match[1].split('.');
-    digits = whole + fraction;
-    scale = siExponent.get(match[2]) - fraction.length;
-  }
+// Store the significant digits and base-10 exponent without float rounding.
+function canonicalDecimal(digits, scale) {
   digits = digits.replace(/^0+/, '');
   if (!digits) return '0';
   const significant = digits.replace(/0+$/, '');
   return significant + 'e' + (scale + digits.length - significant.length);
+}
+
+function scaledDecimal(number, prefix) {
+  const [whole, fraction = ''] = number.split('.');
+  return canonicalDecimal(whole + fraction, siExponent.get(prefix) - fraction.length);
+}
+
+function resistance(raw) {
+  if (typeof raw !== 'string') return null;
+  const text = raw.normalize('NFKC').trim();
+  const marked = /^(\d*)([RkKMmG])(\d+)$/.exec(text);
+  if (marked) {
+    return canonicalDecimal(marked[1] + marked[3], siExponent.get(marked[2]) - marked[3].length);
+  }
+  const match = /^(\d+(?:\.\d+)?|\.\d+)\s*([RkKMmGuμn]?)\s*(Ω|[Oo][Hh][Mm][Ss]?)?$/.exec(text);
+  if (!match || !(match[2] || match[3])) return null;
+  return scaledDecimal(match[1], match[2]);
+}
+
+function capacitance(raw) {
+  if (typeof raw !== 'string') return null;
+  const text = raw.trim().replaceAll('µ', 'μ');
+  // Require an explicit farad unit. A bare "104" may be a marking code.
+  const match = /^(\d+(?:\.\d+)?|\.\d+)\s*([fpnuμmkMG]?)F$/.exec(text);
+  return match ? scaledDecimal(match[1], match[2]) : null;
+}
+
+function valueParser(id) {
+  if (/^R\d+[A-Za-z]*$/i.test(id)) return resistance;
+  if (/^C\d+[A-Za-z]*$/i.test(id)) return capacitance;
+  return null;
 }
 
 function checkKeys(value, keys) {
@@ -41,16 +57,16 @@ function readGoal(goal, issues) {
   }
   for (const [index, change] of goal.changes.entries()) {
     const label = `目标第 ${index + 1} 项`;
+    const parse = typeof change?.designator === 'string' ? valueParser(change.designator) : null;
     if (!checkKeys(change, ['designator', 'field', 'from', 'to']) ||
-        typeof change.designator !== 'string' || !isResistor(change.designator) ||
-        change.field !== 'Value') {
-      issues.push(`${label}须为电阻位号的 Value 变更，且包含 designator、field、from、to 四项。`);
+        !parse || change.field !== 'Value') {
+      issues.push(`${label}须为电阻或电容位号的 Value 变更，且包含 designator、field、from、to 四项。`);
       continue;
     }
-    const from = resistance(change.from);
-    const to = resistance(change.to);
+    const from = parse(change.from);
+    const to = parse(change.to);
     if (from === null || to === null || from === to) {
-      issues.push(`${label}的起止阻值应能识别单位且数值不同。`);
+      issues.push(`${label}的起止值须带有可识别的单位，且换算后数值不同。`);
       continue;
     }
     if (targets.has(change.designator)) {
@@ -89,7 +105,8 @@ function readSnapshot(snapshot, label, issues) {
     }
     parts.set(id, part);
     if (!record(part.attributes)) problem(`${id} 缺少属性清单。`);
-    if (isResistor(id) && resistance(part.value) === null) {
+    const parse = valueParser(id);
+    if (parse && parse(part.value) === null) {
       problem(`${id} 的 Value 缺失或单位不明，原始值为 ${display(part.value)}。`);
     }
     if (!Array.isArray(part.pins) || !part.pins.length) {
@@ -141,8 +158,9 @@ function comparePart(id, left, right, target, report) {
     if (before || after) report.extra.push(`${before ? '删除' : '新增'}元件 ${id}。`);
     return;
   }
-  const start = isResistor(id) ? resistance(before.value) : before.value;
-  const end = isResistor(id) ? resistance(after.value) : after.value;
+  const parse = valueParser(id);
+  const start = parse ? parse(before.value) : before.value;
+  const end = parse ? parse(after.value) : after.value;
   const values = `${id} 的 Value：${display(before.value)} → ${display(after.value)}`;
   if (target && start === target.start && end === target.end) {
     report.expected.push(values + '。');
@@ -150,7 +168,7 @@ function comparePart(id, left, right, target, report) {
     if (target && start !== null && end !== null) {
       report.missing.push(`${id} 预期 ${display(target.from)} → ${display(target.to)}；实际 ${display(before.value)} → ${display(after.value)}。`);
     }
-    if (start !== end && !(isResistor(id) && (start === null || end === null))) {
+    if (start !== end && !(parse && (start === null || end === null))) {
       report.extra.push(values + '。');
     }
   }

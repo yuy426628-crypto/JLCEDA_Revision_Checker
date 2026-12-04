@@ -1,0 +1,5 @@
+{
+  "changes": [
+    { "designator": "C1", "field": "Value", "from": "100 nF", "to": "1 µF" }
+  ]
+}

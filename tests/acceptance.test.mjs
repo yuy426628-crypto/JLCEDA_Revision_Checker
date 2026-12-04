@@ -44,3 +44,14 @@ test('工程缺失时仍生成可读的证据不足报告', () => {
   assert.equal(code, 2, report);
   assert.match(report, /结论：证据不足/);
 });
+
+test('读取两份真实电容工程，核对 C1 的值并换算单位', () => {
+  const run = spawnSync(process.execPath, ['check.mjs', '--json', 'examples/capacitor/base',
+    'examples/capacitor/changed', 'goals/c1-1uf.json'], { cwd: root, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stdout + run.stderr);
+  const report = JSON.parse(run.stdout);
+  assert.equal(report.verdict, '符合');
+  assert.deepEqual(report.extra, []);
+  assert.deepEqual(report.before.components.map(p => [p.designator, p.value]), [['C1', '100nF']]);
+  assert.deepEqual(report.after.components.map(p => [p.designator, p.value]), [['C1', '1µF']]);
+});
