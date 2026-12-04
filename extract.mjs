@@ -33,10 +33,13 @@ function loadSheet(index) {
       throw new Error('工程索引中的原理图目录或图页名无效');
     }
   }
-  const file = join(dirname(index), 'sch', schematic, sheet.title + '.esch2');
+  const sheetDir = join(dirname(index), 'sch', schematic);
+  const variant = readdirSync(sheetDir).find(name => extname(name).toLowerCase() === '.evar');
+  if (variant) throw new Error(`图页包含尚未支持的装配变体 ${variant}`);
+  const file = join(sheetDir, sheet.title + '.esch2');
   const docs = [];
   let doc;
-  for (const [offset, line] of readFileSync(file, 'utf8').split(/\r?\n/u).entries()) {
+  for (const [offset, line] of readFileSync(file, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/u).entries()) {
     if (!line.trim()) continue;
     const separator = line.indexOf('||');
     if (separator < 0) throw new Error(`图页第 ${offset + 1} 行格式无效`);
@@ -157,7 +160,7 @@ const internalAttributes = new Set([
 ]);
 const graphicalRecords = new Set([
   'META', 'ATTR', 'CANVAS', 'TEXT', 'RECT', 'POLY', 'POLYGON', 'CIRCLE',
-  'ELLIPSE', 'ARC', 'BEZIER', 'IMAGE', 'COMPONENT', 'WIRE', 'ELE_PLACEHOLDER'
+  'ELLIPSE', 'ARC', 'BEZIER', 'IMAGE', 'COMPONENT', 'WIRE', 'LINE', 'ELE_PLACEHOLDER'
 ]);
 
 function pinPoint(net, instance, pin) {
@@ -166,6 +169,7 @@ function pinPoint(net, instance, pin) {
   }
   const turn = ((instance.rotation ?? 0) % 360 + 360) % 360;
   let { x, y } = pin;
+  if (![instance.x, instance.y, x, y].every(Number.isFinite)) throw new Error('元件或引脚缺少有效坐标');
   if (turn === 90) [x, y] = [-y, x];
   else if (turn === 180) [x, y] = [-x, -y];
   else if (turn === 270) [x, y] = [y, -x];
@@ -177,15 +181,25 @@ export function extractProject(input) {
   const source = findIndex(input);
   const { docs, page, file } = loadSheet(source);
   const symbols = new Map(docs.filter(d => d.docType === 'SYMBOL').map(d => [d.uuid, d]));
+  const libraryMeta = new Map(docs.filter(d => ['FOOTPRINT', 'DEVICE'].includes(d.docType))
+    .map(d => [d.uuid, d.records.find(r => r.type === 'META')?.data]));
   const issues = [];
   const components = [];
   const seen = new Set();
   const net = new Connections();
+  // 4.1 stores LINE children by WIRE id; older exports use WIRE.dots.
+  const wireSegments = new Map(page.records.filter(r => r.type === 'WIRE').map(r => [r.id, []]));
+  for (const { type, data, line } of page.records) {
+    if (type !== 'LINE' || !data.lineGroup) continue;
+    const segments = wireSegments.get(data.lineGroup);
+    if (!segments) issues.push(`第 ${line} 行的线段找不到所属导线`);
+    else segments.push([data.startX, data.startY, data.endX, data.endY]);
+  }
   for (const r of page.records) {
     if (!graphicalRecords.has(r.type)) issues.push(`图页包含未支持的图元 ${r.type}（第 ${r.line} 行）`);
     const attrs = page.attrs.get(r.id) ?? new Map();
     if (r.type === 'WIRE') {
-      net.wire(r.data.dots, attrs.get('NET'));
+      net.wire(r.data.dots ?? wireSegments.get(r.id), attrs.get('NET'));
       continue;
     }
     if (r.type !== 'COMPONENT') continue;
@@ -197,7 +211,7 @@ export function extractProject(input) {
       issues.push(`图元 ${designator || r.id} 缺少可解析的普通器件或网络标识符号`);
       continue;
     }
-    if (symbolType === 2 && (!designator || seen.has(designator) || designator.includes('?'))) {
+    if (symbolType === 2 && (typeof designator !== 'string' || !designator.trim() || seen.has(designator) || designator.includes('?'))) {
       issues.push(`位号缺失、未分配或重复：${designator || r.id}`);
       continue;
     }
@@ -205,9 +219,10 @@ export function extractProject(input) {
     if (!pinRows.length) issues.push(`无法确定 ${designator || r.id} 的引脚`);
     const pins = [];
     for (const pin of pinRows) {
+      if (!pin.data.display) issues.push(`符号 ${designator || r.id} 含可见性未经验证的引脚 ${pin.id}`);
       const point = pinPoint(net, r.data, pin.data);
       if (symbolType === 18) {
-        const name = attrs.get('NET');
+        const name = attrs.get('Global Net Name') ?? attrs.get('NET');
         if (!name || pinRows.length !== 1) issues.push(`网络标识 ${r.id} 缺少唯一连接点或网名`);
         net.label(point, name);
         continue;
@@ -227,6 +242,16 @@ export function extractProject(input) {
       const value = attrs.get('Value') ?? null;
       if (/^R\d+$/i.test(designator) && !value) issues.push(`${designator} 缺少实例 Value`);
       const attributes = Object.fromEntries([...attrs].filter(([k]) => !internalAttributes.has(k)));
+      // Convert local UUID bindings into portable component/footprint identities.
+      const device = libraryMeta.get(attrs.get('Device'));
+      if (!device) issues.push(`${designator} 缺少引用的器件定义`);
+      else attributes.Device = device.source || device.title;
+      const footprintId = attrs.get('Footprint') || device?.attributes?.Footprint;
+      if (footprintId) {
+        const footprint = libraryMeta.get(footprintId);
+        if (!footprint) issues.push(`${designator} 缺少引用的封装定义`);
+        else attributes.Footprint = footprint.source || footprint.title;
+      }
       components.push({ designator, value, attributes, pins: pins.sort(), source: basename(file) + ':' + r.line });
     }
   }

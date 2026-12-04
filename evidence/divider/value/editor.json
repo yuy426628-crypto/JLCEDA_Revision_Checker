@@ -1,0 +1,108 @@
+{
+  "source": "嘉立创 EDA 4.1.100，保存后从活动图页读取 PROTEL 网表",
+  "page": "52f89f2afe281235",
+  "components": [
+    {
+      "id": "b941e9c89fa8a103",
+      "name": "",
+      "net": "",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "c01ecce96932559f",
+      "designator": "R1",
+      "name": "={Value}",
+      "net": "",
+      "x": 400,
+      "y": 400,
+      "value": "22kΩ"
+    },
+    {
+      "id": "d71c2fe3fa6cd410",
+      "designator": "R2",
+      "name": "={Value}",
+      "net": "",
+      "x": 560,
+      "y": 400,
+      "value": "10kΩ"
+    },
+    {
+      "id": "981af29c7b1e8ed9",
+      "designator": "TP1",
+      "name": "={Manufacturer Part}",
+      "net": "",
+      "x": 620,
+      "y": 300
+    },
+    {
+      "id": "9ff01c243fc4c0f1",
+      "name": "VIN",
+      "net": "VIN",
+      "x": 330,
+      "y": 440
+    },
+    {
+      "id": "3657362b33ba5cf5",
+      "name": "OUT",
+      "net": "OUT",
+      "x": 480,
+      "y": 440
+    },
+    {
+      "id": "f3f0a41f3cd0c523",
+      "name": "GND",
+      "net": "GND",
+      "x": 650,
+      "y": 370
+    },
+    {
+      "id": "b44bb4016048b2ac",
+      "name": "OUT",
+      "net": "OUT",
+      "x": 540,
+      "y": 300
+    }
+  ],
+  "drc": {
+    "passed": false,
+    "violation_count": 3,
+    "violations": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "6ee85a87e36036cf",
+            "sheet": "52f89f2afe281235",
+            "name": "$1N3"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          {
+            "primitiveId": "428d895c2e5b981d",
+            "sheet": "52f89f2afe281235",
+            "name": "$1N1"
+          }
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          {
+            "primitiveId": "c01ecce96932559f",
+            "sheet": "52f89f2afe281235",
+            "name": "R1($1I2)"
+          }
+        ]
+      }
+    ],
+    "truncated": false,
+    "note": "No implicit save. DRC is not a functional or manufacturing approval."
+  }
+}

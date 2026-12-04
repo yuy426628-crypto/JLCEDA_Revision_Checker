@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { isAbsolute, relative } from 'node:path';
 import { extractProject } from './extract.mjs';
 import { compareProjects } from './compare.mjs';
 
@@ -9,11 +10,16 @@ function describe(project) {
   return `${project.components.length} 个元件，${endpoints} 个引脚`;
 }
 
+function sourcePath(source) {
+  const path = relative(process.cwd(), source);
+  return path.startsWith('..') || isAbsolute(path) ? source : path;
+}
+
 function report(before, after, goalPath, result) {
   const lines = [
     '# 原理图改版检查报告', '', `**结论：${result.verdict}**`, '',
-    `- 改前工程：${before.source}`,
-    `- 改后工程：${after.source}`,
+    `- 改前工程：${sourcePath(before.source)}`,
+    `- 改后工程：${sourcePath(after.source)}`,
     `- 改版目标：${goalPath}`,
     `- 提取数量：改前 ${describe(before)}；改后 ${describe(after)}`
   ];

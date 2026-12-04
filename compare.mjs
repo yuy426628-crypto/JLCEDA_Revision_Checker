@@ -183,11 +183,18 @@ function compareConnections(before, after, report) {
     if (!byDestination.has(newNet)) byDestination.set(newNet, []);
     byDestination.get(newNet).push(pin);
   }
+  const affected = [];
   for (const [oldNet, byDestination] of transitions) {
     for (const [newNet, pins] of byDestination) {
-      report.extra.push(`引脚 ${pins.join('、')} 的连接变化：${oldNet.name} → ${newNet.name}。改前端点 [${oldNet.pins.join('、')}]，改后端点 [${newNet.pins.join('、')}]。`);
+      const details = `改前端点 [${oldNet.pins.join('、')}]，改后端点 [${newNet.pins.join('、')}]。`;
+      if (oldNet.name === newNet.name) {
+        affected.push(`引脚 ${pins.join('、')} 所在的 ${newNet.name} 网络成员发生变化。${details}`);
+      } else {
+        report.extra.push(`引脚 ${pins.join('、')} 的连接变化：${oldNet.name} → ${newNet.name}。${details}`);
+      }
     }
   }
+  report.extra.push(...affected);
 }
 
 export function compareProjects(before, after, goal) {
