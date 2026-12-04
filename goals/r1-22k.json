@@ -1,0 +1,5 @@
+{
+  "changes": [
+    { "designator": "R1", "field": "Value", "from": "10 kΩ", "to": "22 kΩ" }
+  ]
+}

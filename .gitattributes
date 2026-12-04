@@ -1,0 +1,3 @@
+examples/** -text
+*.mjs text eol=lf
+*.mp4 binary
