@@ -44,6 +44,14 @@ function valueParser(id) {
   return null;
 }
 
+export function equivalentValue(designator, a, b) {
+  const parse = valueParser(designator);
+  if (!parse) return null;
+  const left = parse(a);
+  const right = parse(b);
+  return left === null || right === null ? null : left === right;
+}
+
 function checkKeys(value, keys) {
   return record(value) && Object.keys(value).length === keys.length &&
     keys.every(key => has(value, key));

@@ -1,0 +1,7 @@
+{
+  "changes": [],
+  "rewires": [
+    { "pin": "R7.1", "from": "3V3", "to": "NRST" },
+    { "pin": "R7.2", "from": "NRST", "to": "3V3" }
+  ]
+}

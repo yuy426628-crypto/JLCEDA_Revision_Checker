@@ -1,0 +1,6 @@
+{
+  "changes": [],
+  "additions": [
+    { "designator": "R301", "value": "10kΩ", "pins": { "1": "3V3", "2": "NRST" } }
+  ]
+}
