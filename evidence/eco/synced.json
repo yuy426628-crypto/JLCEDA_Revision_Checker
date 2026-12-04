@@ -1,0 +1,128 @@
+{
+  "verdict": "符合",
+  "expected": [
+    "R7.1 改接 3V3 → NRST。",
+    "R7.2 改接 NRST → 3V3。",
+    "焊盘 C10.1、C11.1、C12.1、C13.1、C14.1、C16.1、C17.1、C6.1、J2.1、SW2.2、U1.1、U1.24、U1.36、U1.48、U1.9、U4.5、U5.5、U5.8 已同步3V3 的端点调整。",
+    "焊盘 R7.1 已同步3V3 → NRST。",
+    "焊盘 C9.1、SW1.2、U1.7 已同步NRST 的端点调整。",
+    "焊盘 R7.2 已同步NRST → 3V3。"
+  ],
+  "missing": [],
+  "extra": [],
+  "issues": [],
+  "schematic": {
+    "verdict": "符合",
+    "expected": [
+      "R7.1 改接 3V3 → NRST。",
+      "R7.2 改接 NRST → 3V3。"
+    ],
+    "missing": [],
+    "extra": [],
+    "issues": []
+  },
+  "pcb": {
+    "verdict": "符合",
+    "matched": [
+      "焊盘 C10.1、C11.1、C12.1、C13.1、C14.1、C16.1、C17.1、C6.1、J2.1、SW2.2、U1.1、U1.24、U1.36、U1.48、U1.9、U4.5、U5.5、U5.8 已同步3V3 的端点调整。",
+      "焊盘 R7.1 已同步3V3 → NRST。",
+      "焊盘 C9.1、SW1.2、U1.7 已同步NRST 的端点调整。",
+      "焊盘 R7.2 已同步NRST → 3V3。"
+    ],
+    "baseline": [],
+    "resolved": [],
+    "extra": [],
+    "observations": [],
+    "issues": [],
+    "coverage": {
+      "before": {
+        "schematicComponents": 294,
+        "electricalPcbComponents": 294,
+        "comparableEndpoints": 717,
+        "schematicOnlyPins": 0,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      },
+      "after": {
+        "schematicComponents": 294,
+        "electricalPcbComponents": 294,
+        "comparableEndpoints": 717,
+        "schematicOnlyPins": 0,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "pin": "R7.1",
+      "before": {
+        "schematicNet": "3V3",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "3V3",
+            "location": "PCB1.epcb2:4620"
+          }
+        ]
+      },
+      "after": {
+        "schematicNet": "NRST",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "NRST",
+            "location": "PCB1.epcb2:4620"
+          }
+        ]
+      }
+    },
+    {
+      "pin": "R7.2",
+      "before": {
+        "schematicNet": "NRST",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "NRST",
+            "location": "PCB1.epcb2:4619"
+          }
+        ]
+      },
+      "after": {
+        "schematicNet": "3V3",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "3V3",
+            "location": "PCB1.epcb2:4619"
+          }
+        ]
+      }
+    }
+  ],
+  "goal": {
+    "changes": [],
+    "rewires": [
+      {
+        "pin": "R7.1",
+        "from": "3V3",
+        "to": "NRST"
+      },
+      {
+        "pin": "R7.2",
+        "from": "NRST",
+        "to": "3V3"
+      }
+    ]
+  },
+  "before": {
+    "project": "base/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "after": {
+    "project": "synced/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "editorEvidence": "../cross-domain/readbacks.json"
+}

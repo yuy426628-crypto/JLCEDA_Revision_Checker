@@ -1,0 +1,132 @@
+{
+  "verdict": "偏离",
+  "expected": [
+    "R7.1 改接 3V3 → NRST。",
+    "R7.2 改接 NRST → 3V3。",
+    "焊盘 C9.1、SW1.2、U1.7 已同步NRST 的端点调整。",
+    "焊盘 R7.1 已同步3V3 → NRST。"
+  ],
+  "missing": [],
+  "extra": [
+    "焊盘 R7.2 的原理图网络为 3V3，PCB 分配为 GND。",
+    "R7.2 与 C10.1、C11.1、C12.1、C13.1、C14.1、C16.1 等 18 个端点 在原理图同网，在PCB分网。",
+    "R7.2 与 C1.2、C10.2、C11.2、C12.2、C13.2、C14.2 等 41 个端点 在PCB同网，在原理图分网。"
+  ],
+  "issues": [],
+  "schematic": {
+    "verdict": "符合",
+    "expected": [
+      "R7.1 改接 3V3 → NRST。",
+      "R7.2 改接 NRST → 3V3。"
+    ],
+    "missing": [],
+    "extra": [],
+    "issues": []
+  },
+  "pcb": {
+    "verdict": "偏离",
+    "matched": [
+      "焊盘 C9.1、SW1.2、U1.7 已同步NRST 的端点调整。",
+      "焊盘 R7.1 已同步3V3 → NRST。"
+    ],
+    "baseline": [],
+    "resolved": [],
+    "extra": [
+      "焊盘 R7.2 的原理图网络为 3V3，PCB 分配为 GND。",
+      "R7.2 与 C10.1、C11.1、C12.1、C13.1、C14.1、C16.1 等 18 个端点 在原理图同网，在PCB分网。",
+      "R7.2 与 C1.2、C10.2、C11.2、C12.2、C13.2、C14.2 等 41 个端点 在PCB同网，在原理图分网。"
+    ],
+    "observations": [],
+    "issues": [],
+    "coverage": {
+      "before": {
+        "schematicComponents": 294,
+        "electricalPcbComponents": 294,
+        "comparableEndpoints": 717,
+        "schematicOnlyPins": 0,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      },
+      "after": {
+        "schematicComponents": 294,
+        "electricalPcbComponents": 294,
+        "comparableEndpoints": 717,
+        "schematicOnlyPins": 0,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "pin": "R7.1",
+      "before": {
+        "schematicNet": "3V3",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "3V3",
+            "location": "PCB1.epcb2:4620"
+          }
+        ]
+      },
+      "after": {
+        "schematicNet": "NRST",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "NRST",
+            "location": "PCB1.epcb2:4620"
+          }
+        ]
+      }
+    },
+    {
+      "pin": "R7.2",
+      "before": {
+        "schematicNet": "NRST",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "NRST",
+            "location": "PCB1.epcb2:4619"
+          }
+        ]
+      },
+      "after": {
+        "schematicNet": "3V3",
+        "schematicLocation": "P1.esch2:37724",
+        "pads": [
+          {
+            "net": "GND",
+            "location": "PCB1.epcb2:4619"
+          }
+        ]
+      }
+    }
+  ],
+  "goal": {
+    "changes": [],
+    "rewires": [
+      {
+        "pin": "R7.1",
+        "from": "3V3",
+        "to": "NRST"
+      },
+      {
+        "pin": "R7.2",
+        "from": "NRST",
+        "to": "3V3"
+      }
+    ]
+  },
+  "before": {
+    "project": "base/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "after": {
+    "project": "wrong/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "editorEvidence": "../cross-domain/readbacks.json"
+}

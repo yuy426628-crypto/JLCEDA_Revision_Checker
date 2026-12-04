@@ -1,0 +1,25 @@
+name: Verify engineering change cases
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test
+      - name: Fetch the reference design at the tested revision
+        uses: actions/checkout@v4
+        with:
+          repository: easyeda/using-easyeda-cli-to-design-pcb-with-ai
+          ref: 84560a02a06ae3804fc7fb548f816f890463e947
+          path: upstream-fixture
+          persist-credentials: false
+      - name: Rebuild boards and compare real CLI reports with editor readbacks
+        run: |
+          node scripts/create-cross-cases.mjs upstream-fixture/board/rev3-4layer "$RUNNER_TEMP/boards"
+          node scripts/report-eco.mjs "$RUNNER_TEMP/boards" "$RUNNER_TEMP/reports"
+          diff -ru --strip-trailing-cr evidence/eco "$RUNNER_TEMP/reports"

@@ -1,0 +1,89 @@
+{
+  "verdict": "偏离",
+  "expected": [
+    "新增 R301（10kΩ），R301.1 接 3V3，R301.2 接 NRST。"
+  ],
+  "missing": [],
+  "extra": [
+    "原理图有 R301，PCB 缺少对应的电气器件。"
+  ],
+  "issues": [],
+  "schematic": {
+    "verdict": "符合",
+    "expected": [
+      "新增 R301（10kΩ），R301.1 接 3V3，R301.2 接 NRST。"
+    ],
+    "missing": [],
+    "extra": [],
+    "issues": []
+  },
+  "pcb": {
+    "verdict": "偏离",
+    "matched": [],
+    "baseline": [],
+    "resolved": [],
+    "extra": [
+      "原理图有 R301，PCB 缺少对应的电气器件。"
+    ],
+    "observations": [],
+    "issues": [],
+    "coverage": {
+      "before": {
+        "schematicComponents": 294,
+        "electricalPcbComponents": 294,
+        "comparableEndpoints": 717,
+        "schematicOnlyPins": 0,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      },
+      "after": {
+        "schematicComponents": 295,
+        "electricalPcbComponents": 294,
+        "comparableEndpoints": 717,
+        "schematicOnlyPins": 2,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "pin": "R301.1",
+      "before": null,
+      "after": {
+        "schematicNet": "3V3",
+        "schematicLocation": "P1.esch2:51413"
+      }
+    },
+    {
+      "pin": "R301.2",
+      "before": null,
+      "after": {
+        "schematicNet": "NRST",
+        "schematicLocation": "P1.esch2:51413"
+      }
+    }
+  ],
+  "goal": {
+    "changes": [],
+    "additions": [
+      {
+        "designator": "R301",
+        "value": "10kΩ",
+        "pins": {
+          "1": "3V3",
+          "2": "NRST"
+        }
+      }
+    ]
+  },
+  "before": {
+    "project": "base/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "after": {
+    "project": "missing-part/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "editorEvidence": "../cross-domain/readbacks.json"
+}

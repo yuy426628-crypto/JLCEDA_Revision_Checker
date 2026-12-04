@@ -1,0 +1,22 @@
+[
+  {
+    "title": "漏放器件 · 新增复位上拉 R301",
+    "report": "./evidence/eco/missing-part.json"
+  },
+  {
+    "title": "新增上拉已同步 · 两个 R301 焊盘均已分配",
+    "report": "./evidence/eco/added-synced.json"
+  },
+  {
+    "title": "焊盘错网 · R7.2 误接 GND",
+    "report": "./evidence/eco/wrong.json"
+  },
+  {
+    "title": "漏同步 · 两个焊盘仍在旧网",
+    "report": "./evidence/eco/stale.json"
+  },
+  {
+    "title": "完整同步 · 两个焊盘均已更新",
+    "report": "./evidence/eco/synced.json"
+  }
+]
