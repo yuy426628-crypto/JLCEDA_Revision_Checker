@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工程改版检查报告 · 嘉立创 EDA</title>
+  <link rel="stylesheet" href="./review.css">
+  <style>
+    .shell { max-width: 1100px; }
+    h1 { font-size: clamp(26px,4vw,36px); margin-bottom: 14px; }
+    .summary { border: 0; padding: 0; }
+    .inputs { padding-block: 12px; border-block: 1px solid var(--line); margin-top: 15px; }
+    .inputs p, pre { font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    #readback { margin-block: 8px; }
+    #scope { margin: 16px 0 0; }
+    @media print {
+      :root { background: white; }
+      .card { border: none; padding: 0; }
+      .sitebar, .search-row, button.secondary { display: none; }
+      main.shell { padding: 0; }
+      h3, summary { break-after: avoid; }
+      tr, li, .signal-side { break-inside: avoid; }
+      .table-wrap { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sitebar"><div class="shell">
+    <span class="brand"><span class="mark" aria-hidden="true"></span>JLCEDA <span>改版检查器</span></span>
+    <span>离线报告</span>
+  </div></header>
+  <main class="shell">
+    <h1>工程改版检查报告</h1>
+    <pre id="fallback"></pre>
+    <article class="card report" hidden>
+      <div class="summary">
+        <span id="verdict" class="verdict"></span><span id="source"></span>
+        <button class="secondary" id="print" type="button">打印完整报告</button>
+      </div>
+      <p id="finding"></p>
+      <div class="inputs"><p id="before"></p><p id="after"></p><p id="goal"></p></div>
+      <div id="readback"></div>
+      <div class="search-row">
+        <label for="filter">查找证据</label>
+        <input id="filter" type="search" placeholder="输入图页、引脚或网络名">
+      </div>
+      <div id="sections"></div>
+      <p class="hint" id="scope"></p>
+    </article>
+  </main>
+  <script id="saved-report" type="application/json"></script>
+  <script type="module">
+    import { renderSections } from 'revision/report-view.mjs';
+    import { keyFinding } from 'revision/report.mjs';
+    const el = id => document.getElementById(id);
+    const report = JSON.parse(el('saved-report').textContent || 'null');
+    if (report) {
+      const { before, after, goal, pcb, schematic, verdict } = report;
+      const describe = item => [item.project, item.summary].filter(Boolean).join(' · ');
+      if (before) el('before').textContent = '改前　' + describe(before);
+      if (after) el('after').textContent = '改后　' + describe(after);
+      if (goal) {
+        const simple = !goal.rewires?.length && !goal.additions?.length && Array.isArray(goal.changes);
+        el('goal').textContent = '目标　' + (simple && goal.changes.every(c => c?.field === 'Value') ?
+          (goal.changes.map(c => c.designator + '　' + c.from + ' → ' + c.to).join('，') || '保持参数与连接不变') :
+          JSON.stringify(goal));
+      }
+      el('verdict').textContent = '结论：' + verdict;
+      el('verdict').dataset.verdict = verdict;
+      el('finding').textContent = keyFinding(report);
+      el('source').textContent = pcb ? '原理图 + PCB 焊盘' : (report.inputs?.includePcb ? '工程读取未完成' : '原理图');
+      if (pcb && schematic) el('readback').textContent = '原理图目标 ' + schematic.verdict + '　 /　PCB 同步 ' + pcb.verdict;
+      el('scope').textContent = pcb ? 'PCB 结论覆盖本次改版的焊盘网络分配。铜箔连通性和布线规则需另行核验。' :
+        (report.inputs?.includePcb ? '证据不完整，请修正输入后重新核对 PCB。' : '本报告仅核对原理图。');
+      const draw = () => renderSections(report);
+      draw();
+      el('filter').addEventListener('input', draw);
+      el('print').addEventListener('click', () => window.print());
+      let original;
+      window.addEventListener('beforeprint', () => {
+        original = el('filter').value;
+        el('filter').value = '';
+        draw();
+        for (const panel of document.querySelectorAll('details')) panel.open = true;
+        for (const button of document.querySelectorAll('button.more')) button.click();
+      });
+      window.addEventListener('afterprint', () => {
+        el('filter').value = original ?? '';
+        draw();
+      });
+      el('fallback').hidden = true;
+      document.querySelector('article').hidden = false;
+    } else {
+      el('fallback').textContent = '此文件是空白报告模板。请打开工作台运行检查，再点击「保存 HTML」。';
+    }
+  </script>
+</body>
+</html>

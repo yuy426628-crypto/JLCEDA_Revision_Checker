@@ -102,3 +102,20 @@ export function markdown(result, goalPath) {
   }
   return lines.join('\n');
 }
+
+// Keep all project text out of the executable parts of the saved page.
+// The HTML only needs report findings, not both complete netlists.
+export function fillReportHtml(template, report) {
+  const marker = '<script id="saved-report" type="application/json"></script>';
+  if (!template.includes(marker)) throw new Error('报告模板缺失，请更新离线版或重新加载页面。');
+  const { before, after, ...findings } = report;
+  const scope = snapshot => snapshot && ({
+    project: snapshot.project,
+    summary: snapshot.components ? describe(snapshot) : undefined
+  });
+  const data = JSON.stringify({ ...findings, before: scope(before), after: scope(after) })
+    .replaceAll('<', '\\u003c');
+  const fallback = markdown(report).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return template.replace('<pre id="fallback"></pre>', () => '<pre id="fallback">' + fallback + '</pre>')
+    .replace(marker, () => '<script id="saved-report" type="application/json">' + data + '</script>');
+}

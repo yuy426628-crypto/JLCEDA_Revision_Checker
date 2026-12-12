@@ -42,16 +42,16 @@
       <section class="card setup" aria-labelledby="setup-heading">
         <h2 id="setup-heading">本机工程</h2>
         <form id="check-form">
-          <p class="hint">分别选择包含 <code>.eprj3</code> 索引及关联图页的完整文件夹。</p>
+          <p class="hint">将两份工程分别拖到下方对应框内，或点击选择完整文件夹。请保留 <code>.eprj3</code> 索引及关联图页。</p>
           <label class="picker" for="before">
             <span><strong>改版前工程</strong><span class="folder-caption" id="before-name">尚未选择</span></span>
             <span class="pick-action">选择文件夹</span>
-            <input id="before" type="file" webkitdirectory multiple required>
+            <input id="before" type="file" webkitdirectory multiple>
           </label>
           <label class="picker" for="after">
             <span><strong>改版后工程</strong><span class="folder-caption" id="after-name">尚未选择</span></span>
             <span class="pick-action">选择文件夹</span>
-            <input id="after" type="file" webkitdirectory multiple required>
+            <input id="after" type="file" webkitdirectory multiple>
           </label>
           <label class="goal-label" for="goal-mode">改版目标</label>
           <select id="goal-mode">
@@ -86,10 +86,12 @@
         <header class="report-head">
           <h2 id="report-heading">检查报告</h2>
           <div class="downloads">
-            <button type="button" class="secondary" id="download-md" disabled>下载 Markdown</button>
+            <button type="button" class="secondary" id="download-html" disabled>保存 HTML</button>
+            <button type="button" class="secondary" id="download-md" disabled>Markdown</button>
             <button type="button" class="secondary" id="download" disabled>JSON</button>
           </div>
         </header>
+        <p id="export-status" class="status" role="status"></p>
         <div class="examples">
           <label for="case-picker">四层板实测存档</label>
           <div class="sample-actions">

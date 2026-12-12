@@ -29,7 +29,7 @@ test('离线包包含本地模块、完整的演示输入和目标，禁止联�
     for (const [, dep] of code.matchAll(/^import .* from '([^']+)'/gmu)) assert.ok(imports[dep], '缺少依赖 ' + dep);
   }
   for (const path of Object.keys(bundle.files)) {
-    assert.match(path, /^(goals|evidence|examples)\//u);
+    assert.match(path, /^(?:(?:goals|evidence|examples)\/|report-template\.html$)/u);
     const raw = readFileSync(join(root, path), 'utf8');
     assert.equal(text(path).replaceAll('\r\n', '\n'), raw.replaceAll('\r\n', '\n'), path);
   }

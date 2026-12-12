@@ -2,5 +2,8 @@ examples/** -text
 # Preserve the exact PROTEL export, including CRLF and field padding.
 evidence/multipage/**/*.net -text -whitespace
 *.mjs text eol=lf
+*.cmd text eol=crlf
+report-template.html text eol=lf -diff linguist-generated=true
+report-example.html text eol=lf -diff linguist-generated=true
 *.mp4 binary
 offline.html text eol=lf -diff linguist-generated=true

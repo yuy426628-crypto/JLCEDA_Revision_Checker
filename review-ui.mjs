@@ -1,6 +1,7 @@
-import { readBrowserProject } from './browser-project.mjs';
+import { readBrowserProject, droppedProjectFiles } from './browser-project.mjs';
 import { reviewProjects } from './review-core.mjs';
-import { reportData, markdown, scopeText, signalState, keyFinding } from './report.mjs';
+import { reportData, markdown, keyFinding, fillReportHtml } from './report.mjs';
+import { element, renderSections } from './report-view.mjs';
 import { publicText, publicLink } from './review-assets.mjs';
 
 const el = id => document.getElementById(id);
@@ -8,13 +9,6 @@ const indexUrl = new URL('./evidence/eco/cases.json', document.baseURI);
 let current = null, generation = 0;
 const samples = new Map();
 const verdicts = ['符合', '偏离', '证据不足'];
-
-function element(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
 
 function folderName(files) {
   return files?.length ? files[0].webkitRelativePath.split('/')[0] : '';
@@ -27,6 +21,8 @@ function reset() {
   el('empty').hidden = false;
   el('download').disabled = true;
   el('download-md').disabled = true;
+  el('download-html').disabled = true;
+  el('export-status').textContent = '';
   el('readback').replaceChildren();
   el('run').disabled = false;
   el('run-demo').disabled = false;
@@ -35,155 +31,6 @@ function reset() {
   el('demo-status').textContent = '';
   el('sample-status').textContent = '';
   el('filter').value = '';
-}
-
-function signalPanel(cross, query) {
-  const panel = element('section', undefined, 'signals');
-  panel.append(element('h3', '跨页网络'));
-  const scope = element('div', undefined, 'scope');
-  scope.append(element('span', '改前　' + scopeText(cross.before)), element('span', '改后　' + scopeText(cross.after)));
-  panel.append(scope);
-  let count = 0;
-  for (const signal of cross.signals) {
-    const searchable = [signal.name, ...[signal.before, signal.after].flatMap(side =>
-      [signalState(side), ...side.rows.flatMap(row => [row.page, row.network, ...row.pins])])];
-    if (!searchable.some(s => s.toLocaleLowerCase().includes(query))) continue;
-    const item = element('details', undefined, 'signal');
-    item.open = Boolean(query) || count < 2;
-    const head = element('summary', signal.name);
-    head.append(element('span', signal.changed ? '有变化' : '保持一致', 'tag'));
-    item.append(head);
-    const comparison = element('div', undefined, 'comparison');
-    for (const [label, side] of [['改前', signal.before], ['改后', signal.after]]) {
-      const column = element('div', undefined, 'signal-side');
-      column.append(element('strong', label + ' · ' + signalState(side)));
-      for (const row of side.rows) {
-        const box = element('div', undefined, 'pin-group');
-        box.append(element('b', row.network === signal.name ? row.page : row.network));
-        const pins = element('div', undefined, 'pins');
-        const all = [...row.pins].sort((a, b) => Number(b.toLowerCase().includes(query)) - Number(a.toLowerCase().includes(query)));
-        const appendPins = items => {
-          for (const pin of items) {
-            const chip = element('button', pin, 'pin');
-            chip.type = 'button';
-            chip.title = '查找 ' + pin + ' 的证据';
-            if (query && pin.toLocaleLowerCase().includes(query)) chip.classList.add('match');
-            chip.addEventListener('click', () => {
-              el('filter').value = pin;
-              el('filter').focus();
-              renderSections();
-            });
-            pins.append(chip);
-          }
-        };
-        appendPins(all.slice(0, 6));
-        if (all.length > 6) {
-          const more = element('button', '另 ' + (all.length - 6) + ' 个', 'pin more');
-          more.type = 'button';
-          more.addEventListener('click', () => { more.remove(); appendPins(all.slice(6)); });
-          pins.append(more);
-        }
-        box.append(pins);
-        column.append(box);
-      }
-      comparison.append(column);
-    }
-    item.append(comparison);
-    panel.append(item);
-    count++;
-  }
-  return count || !query ? panel : null;
-}
-
-function renderSections() {
-  if (!current) return;
-  const report = current.report;
-  const query = el('filter').value.trim().toLocaleLowerCase();
-  const output = el('sections');
-  output.replaceChildren();
-  let visible = 0;
-  const categories = [
-    ['issues', '证据缺口'], ['extra', '额外改动'], ['missing', '未达到的目标'], ['expected', '已达到的目标']
-  ];
-  if (report.crossPage) {
-    const section = signalPanel(report.crossPage, query);
-    if (section) { output.append(section); visible++; }
-  }
-  function section(title, data, groups) {
-    const panel = element('section');
-    let entries = 0;
-    if (title) panel.append(element('h3', title));
-    for (const [key, label] of groups) {
-      const all = data[key] ?? [];
-      const filtered = all.filter(text => String(text).toLocaleLowerCase().includes(query));
-      if (!filtered.length) continue;
-      const details = element('details');
-      details.open = Boolean(query) || !['baseline', 'observations', 'resolved'].includes(key);
-      const head = element('summary', label);
-      head.append(element('span', String(filtered.length), 'count'));
-      const list = element('ul');
-      for (const line of filtered) list.append(element('li', line));
-      details.append(head, list);
-      panel.append(details);
-      entries += filtered.length;
-    }
-    if (entries) output.append(panel);
-    visible += entries;
-  }
-  if (report.pcb) {
-    // Combined reports expose the original domain reports as well as the
-    // top-level verdict. Display each finding only once.
-    if (report.schematic) section('原理图改版', report.schematic, categories);
-    else section('原理图改版', report, categories.filter(([key]) => key !== 'issues'));
-    section('原理图与 PCB 同步', report.pcb, [
-      ['issues', '证据缺口'], ['extra', '改后发现的不同步项'], ['matched', '已同步的变更'],
-      ['baseline', '基准遗留差异'], ['resolved', '已消除的差异'], ['observations', '比对范围说明']
-    ]);
-    if (!query && report.pcb.coverage) {
-      const { before, after } = report.pcb.coverage;
-      output.prepend(element('p', `可比引脚与焊盘：改前 ${before.comparableEndpoints} 个，改后 ${after.comparableEndpoints} 个。`, 'coverage'));
-    }
-  } else {
-    section('', report, categories);
-  }
-  function formatEndpoint(row) {
-    if (!row) return '未提取到该端点';
-    const entries = [];
-    if ('schematicNet' in row) entries.push(`原理图 ${row.schematicNet || '未命名'} · ${row.schematicLocation || '位置未提供'}`);
-    for (const pad of row.pads ?? []) entries.push(`PCB ${pad.net || '无网络'} · ${pad.location || '位置未提供'}`);
-    return entries.join('\n') || '未提取到网络记录';
-  }
-  const traces = (report.endpoints ?? []).map(item => [item.pin, formatEndpoint(item.before), formatEndpoint(item.after)])
-    .filter(cells => cells.join(' ').toLocaleLowerCase().includes(query));
-  if (traces.length) {
-    const details = element('details');
-    details.open = true;
-    const summary = element('summary', '端点与原始记录位置');
-    summary.append(element('span', String(traces.length), 'count'));
-    const wrap = element('div', undefined, 'table-wrap');
-    const table = element('table');
-    const header = table.createTHead().insertRow();
-    for (const title of ['端点', '改前', '改后']) {
-      const th = element('th', title);
-      th.scope = 'col';
-      header.append(th);
-    }
-    const body = table.createTBody();
-    for (const cells of traces) {
-      const row = body.insertRow();
-      for (const [i, text] of cells.entries()) {
-        const cell = row.insertCell();
-        cell.textContent = text;
-        cell.dataset.label = header.cells[i].textContent;
-      }
-    }
-    wrap.append(table);
-    details.append(summary, wrap);
-    output.prepend(details);
-    visible += traces.length;
-  }
-  if (!visible) output.append(element('p', query ? '没有匹配的证据。' :
-    '本次检查没有额外改动、缺少的目标或证据缺口。', 'no-findings'));
 }
 
 function showReport(report, label, filename) {
@@ -197,11 +44,12 @@ function showReport(report, label, filename) {
   el('output').hidden = false;
   el('download').disabled = false;
   el('download-md').disabled = false;
+  el('download-html').disabled = false;
   if (report.pcb && report.schematic) {
     el('readback').append(element('strong', '原理图目标 ' + report.schematic.verdict + '　 /　PCB 同步 ' + report.pcb.verdict));
   }
   el('filter').value = '';
-  renderSections();
+  renderSections(report);
 }
 
 function evidenceLink(url, text) {
@@ -234,24 +82,51 @@ function readGoal() {
   catch (error) { throw new Error('目标 JSON 无法解析。' + error.message); }
 }
 
-for (const id of ['before', 'after']) {
-  el(id).addEventListener('change', () => {
-    const files = el(id).files;
-    el(id + '-name').textContent = files.length ? `${folderName(files)} · ${files.length} 个文件` : '尚未选择';
+const projects = { before: [], after: [] };
+for (const id of Object.keys(projects)) {
+  const field = el(id), picker = field.closest('.picker'), caption = el(id + '-name');
+  let version = 0;
+  const select = files => {
+    projects[id] = files;
+    caption.textContent = files.length ? folderName(files) + ' · 已选择' : '尚未选择';
     reset();
+  };
+  field.addEventListener('change', () => {
+    version++;
+    select(Array.from(field.files));
+  });
+  picker.addEventListener('dragover', event => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    picker.classList.add('drag');
+  });
+  picker.addEventListener('dragleave', () => picker.classList.remove('drag'));
+  picker.addEventListener('drop', async event => {
+    event.preventDefault();
+    picker.classList.remove('drag');
+    const task = ++version;
+    field.value = '';
+    select([]);
+    caption.textContent = '正在读取文件目录…';
+    try {
+      const files = await droppedProjectFiles(event.dataTransfer.items);
+      if (task === version) select(files);
+    } catch (error) {
+      if (task === version) caption.textContent = error.message;
+    }
   });
 }
 for (const id of ['goal', 'ref', 'from', 'to']) el(id).addEventListener('input', reset);
 el('goal-mode').addEventListener('change', setGoalMode);
 setGoalMode();
 el('include-pcb').addEventListener('change', reset);
-el('filter').addEventListener('input', renderSections);
+el('filter').addEventListener('input', () => { if (current) renderSections(current.report); });
 
 el('check-form').addEventListener('submit', async event => {
   event.preventDefault();
   reset();
   const task = generation;
-  const beforeFiles = el('before').files, afterFiles = el('after').files;
+  const beforeFiles = projects.before, afterFiles = projects.after;
   if (!beforeFiles.length || !afterFiles.length) {
     el('form-status').textContent = '请选择改版前后的两个工程文件夹。';
     return;
@@ -271,7 +146,8 @@ el('check-form').addEventListener('submit', async event => {
     el('form-status').textContent = '已完成本次检查。';
   } catch (error) {
     if (task !== generation) return;
-    showReport({ verdict: '证据不足', expected: [], missing: [], extra: [], issues: [error.message] },
+    showReport({ verdict: '证据不足', expected: [], missing: [], extra: [], issues: [error.message],
+      inputs: { before: folderName(beforeFiles), after: folderName(afterFiles), includePcb } },
       label, '工程改版检查报告.json');
     el('form-status').textContent = '请查看报告中的证据缺口。';
   } finally {
@@ -279,21 +155,39 @@ el('check-form').addEventListener('submit', async event => {
   }
 });
 
-function download(asText) {
+async function download(format) {
   if (!current) return;
-  const content = asText ? markdown(current.report) : JSON.stringify(current.report, null, 2);
-  const blob = new Blob([content + '\n'], { type: asText ? 'text/markdown;charset=utf-8' : 'application/json' });
+  const selected = current;
+  el('export-status').textContent = '';
+  let content;
+  try {
+    if (format === 'html') {
+      el('download-html').disabled = true;
+      content = fillReportHtml(await publicText('./report-template.html'), selected.report);
+    } else {
+      content = format === 'md' ? markdown(selected.report) : JSON.stringify(selected.report, null, 2);
+    }
+  } catch (error) {
+    if (current === selected) el('export-status').textContent = '保存失败。' + error.message;
+    return;
+  } finally {
+    if (current === selected && format === 'html') el('download-html').disabled = false;
+  }
+  if (current !== selected) return;
+  const types = { html: 'text/html;charset=utf-8', md: 'text/markdown;charset=utf-8', json: 'application/json' };
+  const blob = new Blob([content + '\n'], { type: types[format] });
   const href = URL.createObjectURL(blob);
   const link = element('a');
   link.href = href;
-  link.download = asText ? current.filename.replace(/\.json$/u, '.md') : current.filename;
+  link.download = selected.filename.replace(/\.json$/u, '.' + format);
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(href), 2000);
 }
-el('download').addEventListener('click', () => download(false));
-el('download-md').addEventListener('click', () => download(true));
+el('download').addEventListener('click', () => download('json'));
+el('download-md').addEventListener('click', () => download('md'));
+el('download-html').addEventListener('click', () => download('html'));
 
 // The public examples use the same reader as the user's local directory.
 const dividerFolder = 'MCP-Divider_Revision_Cases-391b7f98';

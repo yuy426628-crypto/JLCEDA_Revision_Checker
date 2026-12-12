@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fillReportHtml } from '../report.mjs';
 
 // The only inputs are public files already shipped in this repository.
 // Import maps preserve real ES module boundaries without a bundler or CDN.
@@ -17,8 +18,18 @@ function addModule(name) {
   });
   imports[specifier] = 'data:text/javascript;charset=utf-8;base64,' + Buffer.from(code).toString('base64');
 }
+const policy = "default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'";
+function styled(input) {
+  return read(input)
+    .replace('<head>', '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">')
+    .replace('  <link rel="stylesheet" href="./review.css">', () => '<style>\n' + read('review.css') + '</style>');
+}
+addModule('report-view.mjs');
+const template = styled('scripts/report-shell.html')
+  .replace('</head>', () => '<script type="importmap">' + JSON.stringify({ imports }) + '</script>\n</head>');
 addModule('review-ui.mjs');
 const files = {}, texts = [], byText = new Map();
+files['report-template.html'] = texts.push(template) - 1;
 function pack(path) {
   if (!/^(?:goals|examples|evidence)\/[a-zA-Z0-9._/-]+$/u.test(path) || path.includes('..')) {
     throw new Error('无法打包非公开路径 ' + path);
@@ -46,11 +57,8 @@ for (const entry of JSON.parse(read('evidence/eco/cases.json'))) pack(entry.repo
 for (const id of ['readbacks', 'multi-readbacks']) pack('evidence/cross-domain/' + id + '.json');
 
 const serialized = JSON.stringify({ files, texts }).replaceAll('<', '\\u003c');
-const policy = "default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'";
-const html = read('review.html')
-  .replace('<head>', '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + policy + '">')
+const html = styled('review.html')
   .replace('<title>工程核对', '<title>离线工程核对')
-  .replace('  <link rel="stylesheet" href="./review.css">', () => '<style>\n' + read('review.css') + '</style>')
   .replace('  <script type="module" src="./review-ui.mjs"></script>', () =>
     '<script type="importmap">' + JSON.stringify({ imports }) + '</script>\n' +
     '<script type="module">import "revision/review-ui.mjs";</script>')
@@ -60,5 +68,13 @@ const html = read('review.html')
   .replace('</body>', () => '<script type="application/json" id="offline-files">' + serialized + '</script>\n</body>');
 const target = resolve(process.argv[2] ?? join(root, 'offline.html'));
 if (process.argv[2] && !target.endsWith('.html')) throw new Error('输出文件须为 .html');
+const reportTarget = join(dirname(target), 'report-template.html');
+const exampleTarget = join(dirname(target), 'report-example.html');
+if ([reportTarget, exampleTarget].some(path => target.toLowerCase() === path.toLowerCase())) {
+  throw new Error('请为离线版和报告使用不同名称');
+}
+const example = fillReportHtml(template, JSON.parse(read('evidence/eco/page-wrong.json')));
+writeFileSync(exampleTarget, example);
+writeFileSync(reportTarget, template);
 writeFileSync(target, html);
 console.log('已内置', Object.keys(imports).length, '个模块，', Object.keys(files).length, '份公开输入和证据，共', Buffer.byteLength(html), '字节。');
