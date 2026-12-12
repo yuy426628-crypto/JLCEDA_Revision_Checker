@@ -21,6 +21,18 @@ export function signalState(side) {
   return new Set(side.rows.map(row => row.page)).size > 1 ? '分属不同网络' : '仅在单页';
 }
 
+export function keyFinding(result) {
+  if (result.issues?.length) return result.issues[0];
+  const cross = result.crossPage;
+  if (cross && cross.before.netLabelCrossPageConnection !== cross.after.netLabelCrossPageConnection) {
+    const splits = cross.signals.filter(s => s.before.connected && !s.after.connected && s.after.rows.length > 1);
+    if (splits.length) return '跨页标签设置发生变化，' + splits.map(s => s.name).join('、') + ' 的跨页连接已断开。';
+  }
+  const problem = result.missing?.[0] ?? result.extra?.[0];
+  if (problem) return problem.split('。改前端点')[0].replace(/。?$/u, '。');
+  return result.pcb?.matched?.[0] ?? result.expected?.[0] ?? '受检元件参数和引脚分组保持一致。';
+}
+
 // Treat all project strings as data, even when a report is opened in a
 // Markdown renderer that supports linked resources or raw HTML.
 const safe = text => String(text).replace(/[\r\n]+/gu, ' ').replace(/&/gu, '&amp;')

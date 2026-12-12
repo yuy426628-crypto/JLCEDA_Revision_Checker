@@ -20,8 +20,12 @@
   <header><nav aria-label="项目导航"><strong>JLCEDA Revision Checker</strong><a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker">GitHub 源码</a></nav></header>
   <main>
     <h1>嘉立创 EDA 原理图改版检查器</h1>
-    <p class="intro">对照两版工程和改版目标，检查原理图改对了没有、PCB 是否跟上。选取本机目录即可逐脚核对，也可以直接浏览来自真实四层板的实测报告。</p>
-    <div class="actions"><a class="primary" href="review.html">进入工程核对工作台</a><a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker/blob/main/docs/跨原理图与PCB验收.md">复现四层板案例</a></div>
+    <p class="intro">改对了元件值，有没有顺手接错网络？从两版工程逐页核对引脚，再追到 PCB 焊盘。自己的工程只在本机浏览器中读取。</p>
+    <div class="actions"><a class="primary" href="review.html?demo=miswire">运行双页误接示例</a><a href="review.html">检查本机工程</a><a href="review.html?case=page-wrong">查看四层板错网</a><a href="offline.html" download="JLCEDA-Revision-Checker.html">下载离线工作台</a></div>
+    <section aria-labelledby="pages"><h2 id="pages">两张图都没动，为什么连接变了？</h2>
+      <p>两个工程的 P1、P2 图页完全相同。只关闭跨页标签连接，第二页的滤波电容就和第一页的分压输出分开了。在工作台展开 OUT，可以对照改版前后的引脚和原始网表。</p>
+      <div class="actions"><a href="review.html?demo=local">检查跨页断开</a><a href="review.html?demo=global">对照全局网络标识</a><a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker/blob/main/docs/跨页网络验证.md">复现步骤与证据</a></div>
+    </section>
     <section aria-labelledby="pcb"><h2 id="pcb">从原理图追到 PCB 焊盘</h2>
       <p>原理图上新增的上拉电阻能否在板上找到？一个应接 3V3 的焊盘误接 GND 时，报告能定位到哪里？片中展示真实工程的输入、检查结果和编辑器复核证据。</p>
       <video controls playsinline preload="metadata" poster="demo/PCB改版核对预览.png" aria-label="PCB 改版核对视频"><source src="demo/PCB改版核对.mp4" type="video/mp4"></video>

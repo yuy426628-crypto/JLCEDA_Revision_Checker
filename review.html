@@ -12,6 +12,7 @@
     <div class="shell">
       <a class="brand" href="./index.html"><span class="mark" aria-hidden="true"></span>JLCEDA <span>改版检查器</span></a>
       <nav aria-label="项目导航">
+        <a id="offline" href="./offline.html" download="JLCEDA-Revision-Checker.html">下载离线版</a>
         <a href="./index.html">演示视频</a>
         <a href="https://github.com/yuy426628-crypto/JLCEDA_Revision_Checker">GitHub ↗</a>
       </nav>
@@ -19,10 +20,27 @@
   </header>
   <main class="shell">
     <h1>工程改版核对</h1>
-    <p class="intro">对照改版目标，核验元件参数、引脚连接和 PCB 焊盘网络。所选工程仅在浏览器内读取。</p>
+    <p class="intro">从原理图逐页追到 PCB 焊盘。所选工程只在本机浏览器中读取。</p>
+    <section class="demo" aria-labelledby="demo-heading">
+      <div>
+        <h2 id="demo-heading">试跑公开工程</h2>
+        <p class="hint">直接读取两版源文件并计算结果，无需准备工程。</p>
+      </div>
+      <div class="sample-actions">
+        <select id="demo-picker" aria-label="选择试跑工程">
+          <option value="miswire">双页 · C1 改值时误接电源</option>
+          <option value="value">双页 · 只改 C1 容值</option>
+          <option value="local">双页 · 仅关闭跨页标签连接</option>
+          <option value="global">双页 · 全局标识保持连接</option>
+          <option value="divider">单页 · R1 改值时误接测试点</option>
+        </select>
+        <button type="button" class="run" id="run-demo">运行示例</button>
+      </div>
+      <p id="demo-status" class="status" role="status"></p>
+    </section>
     <div class="workbench">
       <section class="card setup" aria-labelledby="setup-heading">
-        <h2 id="setup-heading">工程与目标</h2>
+        <h2 id="setup-heading">本机工程</h2>
         <form id="check-form">
           <p class="hint">分别选择包含 <code>.eprj3</code> 索引及关联图页的完整文件夹。</p>
           <label class="picker" for="before">
@@ -35,8 +53,20 @@
             <span class="pick-action">选择文件夹</span>
             <input id="after" type="file" webkitdirectory multiple required>
           </label>
-          <label class="goal-label" for="goal">改版目标 <code>JSON</code></label>
-          <textarea id="goal" spellcheck="false" required aria-describedby="goal-help">{
+          <label class="goal-label" for="goal-mode">改版目标</label>
+          <select id="goal-mode">
+            <option value="value">修改一只电阻或电容</option>
+            <option value="keep">保持参数与连接不变</option>
+            <option value="advanced">自定义 JSON · 多项改值、改线或新增</option>
+          </select>
+          <div id="value-inputs" class="values">
+            <label>位号<input id="ref" required value="R1" autocomplete="off"></label>
+            <label>改前<input id="from" required value="10 kΩ" autocomplete="off"></label>
+            <label>改后<input id="to" required value="22 kΩ" autocomplete="off"></label>
+          </div>
+          <div id="json-inputs" hidden>
+          <label class="goal-label" for="goal">目标 JSON</label>
+          <textarea id="goal" spellcheck="false" disabled required>{
   "changes": [{
     "designator": "R1",
     "field": "Value",
@@ -44,38 +74,40 @@
     "to": "22 kΩ"
   }]
 }</textarea>
-          <p class="hint" id="goal-help">要求受检参数和连接保持一致时，填写 <code>{"changes":[]}</code>。</p>
+          <p class="hint">参考目标文件　<a href="./goals/r7-swap.json" target="_blank" rel="noopener">改接引脚</a>　<a href="./goals/r301-pullup.json" target="_blank" rel="noopener">新增上拉</a></p>
+          </div>
+          <p class="hint" id="goal-help">请带上单位，例如 100 nF、1 µF 或 22 kΩ。</p>
           <label class="option"><input type="checkbox" id="include-pcb"><span>同时核对 PCB 器件及焊盘网络</span></label>
-          <button class="run" id="run" type="submit">运行检查</button>
+          <button class="run" id="run" type="submit">检查本机工程</button>
           <p id="form-status" class="status" role="status"></p>
         </form>
-        <div class="demo">
-          <button type="button" class="secondary" id="run-demo">运行分压电路示例</button>
-          <p class="hint">直接读取两版公开原理图，检查 R1 改值时是否出现额外改线。</p>
-          <p id="demo-status" class="status" role="status"></p>
-        </div>
       </section>
       <section class="card report" aria-labelledby="report-heading">
         <header class="report-head">
           <h2 id="report-heading">检查报告</h2>
-          <button type="button" class="secondary" id="download" disabled>下载 JSON</button>
+          <div class="downloads">
+            <button type="button" class="secondary" id="download-md" disabled>下载 Markdown</button>
+            <button type="button" class="secondary" id="download" disabled>JSON</button>
+          </div>
         </header>
         <div class="examples">
-          <label for="case-picker">独立工程实测报告</label>
+          <label for="case-picker">四层板实测存档</label>
           <div class="sample-actions">
             <select id="case-picker" disabled><option value="">载入案例目录…</option></select>
             <button class="secondary" id="show-case" type="button" disabled>查看案例</button>
           </div>
           <p id="sample-status" class="status" role="status"></p>
         </div>
-        <div id="empty"><p>运行本地工程检查，或选择一个已保存的实测报告。</p></div>
+        <div id="empty"><p>可以先运行上方示例，或查看四层板实测报告。检查本机工程时，请保留全部图页。</p></div>
         <div id="output" hidden>
           <div id="summary" class="summary" role="status">
             <span id="verdict" class="verdict"></span><span id="source"></span>
           </div>
+          <p id="finding"></p>
+          <div id="readback"></div>
           <div class="search-row">
             <label for="filter">查找证据</label>
-            <input id="filter" type="search" placeholder="输入位号、引脚或网络名">
+            <input id="filter" type="search" placeholder="输入图页、引脚或网络名">
           </div>
           <div id="sections"></div>
         </div>

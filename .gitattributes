@@ -3,3 +3,4 @@ examples/** -text
 evidence/multipage/**/*.net -text -whitespace
 *.mjs text eol=lf
 *.mp4 binary
+offline.html text eol=lf -diff linguist-generated=true

@@ -2,7 +2,13 @@
 
 硬件工程师改完原理图，准备把板交给下一位同事时，最容易漏掉哪一步？在本项目的四层板用例中，复位线上要求增加的 10 kΩ 上拉电阻已经出现在原理图，两脚也接对了，PCB 上却根本没有这颗器件。检查器从两个真实嘉立创 EDA 工程和一份改版目标，分别给出原理图结论、PCB 焊盘同步结论，并标出位号、网络和源文件行号。
 
-[打开浏览器工作台](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html) · [观看操作演示](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/) · [四层板改版案例与复现方法](docs/跨原理图与PCB验收.md) · [报名材料](报名材料.md)
+[运行双页工程](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html?demo=miswire) · [看四层板错网](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html?case=page-wrong) · [观看演示与下载离线版](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/) · [四层板复现方法](docs/跨原理图与PCB验收.md) · [报名材料](报名材料.md)
+
+## 不装软件也能复核
+
+用新版 Edge 或 Chrome 打开[工作台](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html)，或从仓库下载 [offline.html](offline.html) 后双击。离线版把检查程序、示例和实测报告放在同一个文件内，页面禁止联网请求。首次试用可以先点「运行示例」，检查自己的工程时分别选择改版前后的完整目录，填写位号、原值和目标值。工作台可按页名、网络名或引脚筛选，点击引脚即可查看相关证据。报告可保存为 Markdown 或 JSON。
+
+**两份工程的图页文件完全相同，连接也会改变。** [试跑关闭跨页标签的案例](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html?demo=local)，查看第二页的滤波电容如何脱离第一页的分压输出。再[对照全局网络标识](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html?demo=global)，同样关掉跨页标签时，连接仍然成立。[五份双页完整工程与编辑器读回](docs/跨页网络验证.md)
 
 ## 先看一个漏改案例
 
@@ -10,13 +16,15 @@
 
 ## 运行检查器
 
-安装 Node.js（实测 v24.22.3），在项目根目录运行以下命令。程序使用 Node.js 标准库，可离线读取已保存的工程。每个工程参数可以是 `.eprj3` 索引、完整工程目录或只包装这一工程的一层目录。请保留索引和同目录的 `sch` 等子目录。
+使用 Node.js 24，在项目根目录运行以下命令。命令行使用 Node.js 标准库，可离线读取已保存的工程。每个工程参数可以是 `.eprj3` 索引、完整工程目录或只包装这一工程的一层目录。请保留索引和同目录的 `sch` 等子目录。
 
 ```powershell
 node check.mjs examples/divider/base examples/divider/value goals/r1-22k.json
 node check.mjs examples/divider/base examples/divider/miswire goals/r1-22k.json
 node check.mjs examples/divider/base examples/divider/move goals/unchanged.json
 node check.mjs examples/capacitor/base examples/capacitor/changed goals/c1-1uf.json
+node check.mjs examples/multipage/base examples/multipage/miswire goals/c1-1uf.json
+node check.mjs examples/multipage/base examples/multipage/local goals/unchanged.json
 ```
 
 报告写到标准输出。在 PowerShell 7 中可在命令末尾加 `> report.md` 保存报告，随后用 `$LASTEXITCODE` 查看状态。退出码 0 为符合，1 为偏离，2 为证据不足或命令参数错误。使用 `node --test` 可运行自动验收和规则测试。
@@ -32,6 +40,9 @@ node check.mjs examples/capacitor/base examples/capacitor/changed goals/c1-1uf.j
 | 仅改阻值 | 仅允许 R1 从 10 kΩ 变为 22 kΩ | 符合。报告列出两个实例原始值，连接分组一致 |
 | 改值并误接 | 同上 | 偏离。R1 改值成功，测试点 TP1 的 1 脚从 OUT 接到了 GND |
 | 只调整图形 | 元件参数、引脚连接保持原样 | 符合。工程有图形变化，电气差异为零 |
+| P2 的 C1 改为 1 µF 并误接电源 | 只允许改容值 | 偏离。C1.1 从 P1 的 OUT 改接 VIN |
+| 只关闭普通标签的跨页连接 | 受检参数与连接保持原样 | 偏离。OUT 与 GND 的端点分组均出现分离 |
+| 在 P2 增加上拉电阻，PCB 第 2 脚误接地 | 新增 R301，两脚接 3V3、NRST | 原理图符合，PCB 偏离。R301.2 实际接 GND |
 | 电容跨单位改值 | 只允许 C1 从 100 nF 变为 1 µF | 符合。两份重开的工程分别读出 `100nF` 和 `1µF` |
 | 基准工程与自身比较，仍要求改值 | 必须把 R1 改为 22 kΩ | 偏离。报告列出漏改项 |
 | 工程不完整、单位无法识别或位号重复 | 任一合法目标 | 证据不足，报告给出原因 |
@@ -44,7 +55,9 @@ node check.mjs examples/capacitor/base examples/capacitor/changed goals/c1-1uf.j
 
 另在嘉立创公开的 Prompt Badge 工程上进行外部样例验证。离线提取的 294 个元件、717 个引脚和 98 个端点分组与独立编辑器参照一致。[大型工程验证、已修复问题与复现步骤](docs/公开工程验证.md)
 
-支持位号唯一的单页文件夹工程，跨图板检查要求工程中只有一块板并能对应编号焊盘。分压样例的基准 OUT 网络由 R1.2、R2.1、TP1.1 构成。每个分压快照附有保存后从编辑器独立导出的 PROTEL 网表。PCB 核对覆盖焊盘的逻辑网络分配。物理铜箔连通性、DRC、多页层次网络和替代封装的异号映射还需另行核验。[分压基准网表](evidence/divider/base/editor.net) · [全板 719 个物理焊盘核验](evidence/public-board/verify-pcb.json)
+支持同一原理图下位号唯一的单页或多张平级图页。双页四层板同步版有 295 个元件、719 个引脚、98 个端点分组，PCB 共核对 721 个物理焊盘。PCB 核对要求单板且编号可对应。层次图块、装配变体、未验证的页内网络到 PCB 页号映射会返回「证据不足」。物理铜箔连通性、DRC 和替代封装的异号映射需另行核验。[分压基准网表](evidence/divider/base/editor.net) · [双页原理图核验](evidence/cross-domain/page-synced-netlist.json) · [全板 721 个物理焊盘核验](evidence/cross-domain/page-synced-pcb.json)
+
+从源代码更新离线版可运行 `node scripts/build-offline.mjs`。持续集成会重建离线版和五份完整双页工程，核对文件内容，再用固定版本的公开板重跑八份 PCB 改版报告。
 
 ## 复现 R1 读回试验
 

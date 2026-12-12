@@ -90,7 +90,8 @@ export function reviewProjects(before, after, goal, includePcb = false) {
   const schematic = compareRevision(before.sch, after.sch, goal);
   const multi = before.sch.pages?.length > 1 || after.sch.pages?.length > 1;
   const pages = multi ? { crossPage: pageEvidence(before.sch, after.sch) } : {};
-  const traces = (includePcb || multi) ? { endpoints: trace(before, after, goal, multi) } : {};
+  const incomplete = before.sch.issues?.length || after.sch.issues?.length;
+  const traces = (includePcb || multi) ? { endpoints: incomplete ? [] : trace(before, after, goal, multi) } : {};
   if (!includePcb) return { ...schematic, ...pages, ...traces };
   const pcb = crossCheckProjects(before.sch, before.pcb, after.sch, after.pcb);
   const status = [schematic.verdict, pcb.verdict];

@@ -11,6 +11,10 @@ jobs:
         with:
           node-version: '24'
       - run: node --test
+      - name: Check offline workbench against its source and embedded evidence
+        run: |
+          node scripts/build-offline.mjs "$RUNNER_TEMP/offline.html"
+          cmp offline.html "$RUNNER_TEMP/offline.html"
       - name: Rebuild the two-page source projects byte for byte
         run: |
           node scripts/create-multipage-cases.mjs "$RUNNER_TEMP/multipage"
