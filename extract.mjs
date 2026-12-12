@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 
-import { schematicSheet, extractSchematicText } from './schematic-core.mjs';
+import { schematicReader } from './schematic-core.mjs';
 
 export function findIndex(input) {
   const path = resolve(input);
@@ -27,8 +27,10 @@ export function findIndex(input) {
 export function extractProject(input) {
   const source = findIndex(input);
   const project = JSON.parse(readFileSync(source, 'utf8').replace(/^\uFEFF/, ''));
-  const file = join(dirname(source), schematicSheet(project).path);
-  const variant = readdirSync(dirname(file)).find(name => extname(name).toLowerCase() === '.evar');
-  if (variant) throw new Error('图页包含尚未支持的装配变体 ' + variant);
-  return extractSchematicText(project, readFileSync(file, 'utf8'), source);
+  const reader = schematicReader(project, source);
+  reader.checkDirectory(readdirSync(join(dirname(source), reader.directory)));
+  for (const sheet of reader.sheets) {
+    reader.append(sheet, readFileSync(join(dirname(source), sheet.path), 'utf8'));
+  }
+  return reader.finish();
 }

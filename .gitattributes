@@ -1,3 +1,5 @@
 examples/** -text
+# Preserve the exact PROTEL export, including CRLF and field padding.
+evidence/multipage/**/*.net -text -whitespace
 *.mjs text eol=lf
 *.mp4 binary

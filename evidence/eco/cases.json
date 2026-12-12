@@ -1,5 +1,17 @@
 [
   {
+    "title": "跨页漏放 · P2 新增 R301，PCB 未放置",
+    "report": "./evidence/eco/page-missing.json"
+  },
+  {
+    "title": "跨页错网 · P2 接 NRST，PCB 却接到 GND",
+    "report": "./evidence/eco/page-wrong.json"
+  },
+  {
+    "title": "跨页已同步 · 上拉电阻两脚均正确",
+    "report": "./evidence/eco/page-synced.json"
+  },
+  {
     "title": "漏放器件 · 新增复位上拉 R301",
     "report": "./evidence/eco/missing-part.json"
   },

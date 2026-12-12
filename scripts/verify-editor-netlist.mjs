@@ -1,74 +1,30 @@
+import { readEditor, parseNets, checkNames } from './editor-schematic.mjs';
 import { readEditorSession } from './editor-session.mjs';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { extractProject } from '../extract.mjs';
+import { schematicSheets } from '../schematic-core.mjs';
 
 // Run against a local .eprj3 with the JLCEDA Pro desktop client already open.
 // The third-party source and the editor's export remain outside the report.
-const [indexPath, revision] = process.argv.slice(2);
+const [indexPath, revision, capture] = process.argv.slice(2);
 if (!indexPath) throw new Error('用法：node scripts/verify-editor-netlist.mjs <工程.eprj3> [来源版本号]');
 const index = resolve(indexPath);
 const hash = data => createHash('sha256').update(data).digest('hex');
 const digest = data => hash(JSON.stringify(data));
 
-// Executed inside the editor. Reads a fresh, explicitly path-bound session.
-async function readEditor() {
-  const sleep = () => new Promise(resolve => setTimeout(resolve, 250));
-  let project, pages;
-  for (let i = 0; i < 120; i++) {
-    project = await eda.dmt_Project.getCurrentProjectInfo();
-    pages = (project?.data || []).flatMap(b => b.schematic?.page || []);
-    if (pages.length) break;
-    await sleep();
-  }
-  if (pages.length !== 1) throw new Error('需要一个原理图页');
-  await eda.dmt_EditorControl.openDocument(pages[0].uuid);
-  let doc;
-  for (let i = 0; i < 120; i++) {
-    doc = await eda.dmt_SelectControl.getCurrentDocumentInfo();
-    if (doc?.uuid === pages[0].uuid && doc.parentProjectUuid === project.uuid) break;
-    await sleep();
-  }
-  if (doc?.uuid !== pages[0].uuid || doc.parentProjectUuid !== project.uuid) throw new Error('图页校验失败');
-  const inventory = [];
-  for (const c of await eda.sch_PrimitiveComponent.getAll()) {
-    const id = c.getState_Designator();
-    if (!id) continue;
-    const pins = await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(c.getState_PrimitiveId());
-    inventory.push({ designator: id, pins: pins.map(p => p.getState_PinNumber()) });
-  }
-  const file = await eda.sch_ManufactureData.getNetlistFile('independent-verification', 'Protel2');
-  return { version: eda.sys_Environment.getEditorCurrentVersion(), page: pages[0].name,
-    inventory, netlist: await file.text() };
-}
-
-function parseNets(text, endpointMap) {
-  if (!text.startsWith('PROTEL NETLIST 2.0')) throw new Error('导出内容不是 PROTEL NETLIST 2.0');
-  const nets = [], listed = new Set();
-  const lines = text.replaceAll('\r', '').split('\n');
-  let inComponent = false;
-  for (let i = 1; i < lines.length; i++) {
-    if (lines[i] === '[') inComponent = true;
-    if (lines[i] === ']') inComponent = false;
-    if (inComponent || lines[i] !== '(') continue;
-    const name = lines[++i].trim(), pins = [];
-    while (++i < lines.length && lines[i] !== ')') {
-      const token = lines[i].trim().split(/\s+/, 1)[0];
-      const pin = endpointMap.get(token);
-      if (!pin || listed.has(pin)) throw new Error('网表中出现未知或重复端点：' + token);
-      listed.add(pin);
-      pins.push(pin);
-    }
-    if (i === lines.length || !pins.length) throw new Error('网表网络段不完整');
-    nets.push({ name, pins: pins.sort() });
-  }
-  return { nets, listed };
-}
-
 const offline = extractProject(index);
 if (offline.issues.length) throw new Error(offline.issues.join('\n'));
+const metadata = JSON.parse(readFileSync(index, 'utf8').replace(/^\uFEFF/, ''));
+const specs = schematicSheets(metadata);
+const hashes = () => [index, ...specs.map(s => join(dirname(index), s.path))].map(f => hash(readFileSync(f)));
+const [indexSHA256, ...pageHashes] = hashes();
+if (capture && (basename(index) !== 'DividerFilter.eprj3' || offline.components.length !== 4)) {
+  throw new Error('仅允许保存自建分压滤波示例的原始编辑器网表');
+}
 const editor = readEditorSession(index, readEditor);
+if (digest(hashes()) !== digest([indexSHA256, ...pageHashes])) throw new Error('重开前后工程内容不一致，请用独立副本复核');
 const endpointMap = new Map();
 for (const part of editor.inventory) {
   for (const number of part.pins) {
@@ -87,22 +43,27 @@ const editorSignatures = signatures(editorGroups), offlineSignatures = signature
 const edParts = editor.inventory.map(c => c.designator).sort();
 const offParts = offline.components.map(c => c.designator).sort();
 const edPins = [...endpointMap.values()].sort(), offPins = offline.components.flatMap(c => c.pins).sort();
-const editorNames = new Map(editorGroups.map(n => [JSON.stringify(n.pins), n.name]));
-const namedMismatches = offline.nets.filter(n => n.name && editorNames.get(JSON.stringify([...n.pins].sort())) !== n.name);
+const { mismatches: namedMismatches, localPrefixes } = checkNames(offline.nets, editorGroups);
+const pages = specs.map((s, i) => ({ name: s.title, uuid: s.uuid, sha256: pageHashes[i] }));
+const pageKeys = data => data.map(p => JSON.stringify([p.uuid, p.name])).sort();
+const pageParts = parts => parts.map(c => JSON.stringify([c.page ?? specs[0].title, c.designator])).sort();
+const samePages = digest(pageKeys(editor.pages)) === digest(pageKeys(pages)) &&
+  digest(pageParts(editor.inventory)) === digest(pageParts(offline.components));
+const values = parts => parts.map(c => JSON.stringify([c.designator, c.value])).sort();
+const sameValues = digest(values(editor.inventory)) === digest(values(offline.components));
 const differences = {};
 for (const [key, a, b] of [['components', edParts, offParts], ['pins', edPins, offPins],
   ['endpointGroups', editorSignatures, offlineSignatures]]) {
   const left = new Set(a), right = new Set(b);
   differences[key] = { editorOnly: a.filter(x => !right.has(x)), offlineOnly: b.filter(x => !left.has(x)) };
 }
-const same = Object.values(differences).every(v => !v.editorOnly.length && !v.offlineOnly.length) && !namedMismatches.length;
-const metadata = JSON.parse(readFileSync(index, 'utf8').replace(/^\uFEFF/, ''));
-const [sheet] = Object.values(metadata.profile.sheets);
-const sheetPath = join(dirname(index), 'sch', metadata.profile.schematics[sheet.schematic_uuid].name, sheet.title + '.esch2');
+const same = samePages && (!capture || sameValues) && !namedMismatches.length &&
+  Object.values(differences).every(v => !v.editorOnly.length && !v.offlineOnly.length);
 const report = {
-  indexFilename: basename(index), indexSHA256: hash(readFileSync(index)),
-  sheetSHA256: hash(readFileSync(sheetPath)), revision: revision || null,
-  clientVersion: editor.version, page: editor.page, completeMatch: same,
+  indexFilename: basename(index), indexSHA256, revision: revision || null,
+  clientVersion: editor.version, completeMatch: same,
+  ...(pages.length > 1 ? { pages, samePages, localPrefixes } : { page: pages[0].name, sheetSHA256: pageHashes[0] }),
+  ...(capture ? { inventory: editor.inventory, sameValues } : {}),
   method: 'Editor component/pin API and Protel2 export vs offline .esch2 extraction. Pin numbers absent from Protel2 are included as singleton groups.',
   rawNetlistSHA256: hash(editor.netlist), exportedGroups: exported.length, exportedPins: listed.size,
   pinsAbsentFromExport: isolated.length, explicitNamesChecked: offline.nets.filter(n => n.name).length,
@@ -113,6 +74,11 @@ const report = {
       editorOnly: differences[key].editorOnly.length, offlineOnly: differences[key].offlineOnly.length
     }]))
 };
+if (capture && same) {
+  mkdirSync(capture);
+  writeFileSync(join(capture, 'editor.net'), editor.netlist);
+  writeFileSync(join(capture, 'readback.json'), JSON.stringify(report, null, 2) + '\n');
+}
 console.log(JSON.stringify(report, null, 2));
 if (!same) {
   console.error(JSON.stringify({ differences, namedMismatches }, null, 2));

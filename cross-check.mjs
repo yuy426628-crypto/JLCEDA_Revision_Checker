@@ -27,6 +27,9 @@ function schematicView(sch, problems) {
   }
   for (const net of sch.nets) {
     if (!Array.isArray(net?.pins)) { problems.push('原理图网络缺少引脚清单。'); continue; }
+    if (net.page && net.pins.some(pin => pins.has(pin))) {
+      problems.push(`局部网络 ${net.name} 缺少经验证的 PCB 页号映射，不能按名称直接核对。`);
+    }
     for (const pin of net.pins) {
       if (!pins.has(pin)) continue; // e.g. schematic-only component
       if (groups.has(pin)) problems.push(`${pin} 重复出现在原理图网络中。`);

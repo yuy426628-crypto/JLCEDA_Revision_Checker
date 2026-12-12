@@ -1,0 +1,237 @@
+{
+  "verdict": "偏离",
+  "expected": [
+    "新增 R301（10kΩ），R301.1 接 3V3，R301.2 接 NRST。",
+    "新增器件 R301 已在原理图与 PCB 中找到。"
+  ],
+  "missing": [],
+  "extra": [
+    "焊盘 R301.2 的原理图网络为 NRST，PCB 分配为 GND。",
+    "R301.2 与 C9.1、R7.2、SW1.2、U1.7 在原理图同网，在PCB分网。",
+    "R301.2 与 C1.2、C10.2、C11.2、C12.2、C13.2、C14.2 等 41 个端点 在PCB同网，在原理图分网。"
+  ],
+  "issues": [],
+  "schematic": {
+    "verdict": "符合",
+    "expected": [
+      "新增 R301（10kΩ），R301.1 接 3V3，R301.2 接 NRST。"
+    ],
+    "missing": [],
+    "extra": [],
+    "issues": []
+  },
+  "pcb": {
+    "verdict": "偏离",
+    "matched": [
+      "新增器件 R301 已在原理图与 PCB 中找到。"
+    ],
+    "baseline": [],
+    "resolved": [],
+    "extra": [
+      "焊盘 R301.2 的原理图网络为 NRST，PCB 分配为 GND。",
+      "R301.2 与 C9.1、R7.2、SW1.2、U1.7 在原理图同网，在PCB分网。",
+      "R301.2 与 C1.2、C10.2、C11.2、C12.2、C13.2、C14.2 等 41 个端点 在PCB同网，在原理图分网。"
+    ],
+    "observations": [],
+    "issues": [],
+    "coverage": {
+      "before": {
+        "schematicComponents": 294,
+        "electricalPcbComponents": 294,
+        "comparableEndpoints": 717,
+        "schematicOnlyPins": 0,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      },
+      "after": {
+        "schematicComponents": 295,
+        "electricalPcbComponents": 295,
+        "comparableEndpoints": 719,
+        "schematicOnlyPins": 0,
+        "boardOnlyPads": 0,
+        "nonElectricalComponents": 1,
+        "unnumberedPads": 0
+      }
+    }
+  },
+  "crossPage": {
+    "before": {
+      "pages": [
+        "P1"
+      ],
+      "netLabelCrossPageConnection": true
+    },
+    "after": {
+      "pages": [
+        "P1",
+        "P2"
+      ],
+      "netLabelCrossPageConnection": true
+    },
+    "signals": [
+      {
+        "name": "3V3",
+        "before": {
+          "connected": false,
+          "rows": [
+            {
+              "page": "P1",
+              "network": "3V3",
+              "pins": [
+                "C10.1",
+                "C11.1",
+                "C12.1",
+                "C13.1",
+                "C14.1",
+                "C16.1",
+                "C17.1",
+                "C6.1",
+                "J2.1",
+                "R7.1",
+                "SW2.2",
+                "U1.1",
+                "U1.24",
+                "U1.36",
+                "U1.48",
+                "U1.9",
+                "U4.5",
+                "U5.5",
+                "U5.8"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "connected": true,
+          "rows": [
+            {
+              "page": "P1",
+              "network": "3V3",
+              "pins": [
+                "C10.1",
+                "C11.1",
+                "C12.1",
+                "C13.1",
+                "C14.1",
+                "C16.1",
+                "C17.1",
+                "C6.1",
+                "J2.1",
+                "R7.1",
+                "SW2.2",
+                "U1.1",
+                "U1.24",
+                "U1.36",
+                "U1.48",
+                "U1.9",
+                "U4.5",
+                "U5.5",
+                "U5.8"
+              ]
+            },
+            {
+              "page": "P2",
+              "network": "3V3",
+              "pins": [
+                "R301.1"
+              ]
+            }
+          ]
+        },
+        "changed": true
+      },
+      {
+        "name": "NRST",
+        "before": {
+          "connected": false,
+          "rows": [
+            {
+              "page": "P1",
+              "network": "NRST",
+              "pins": [
+                "C9.1",
+                "R7.2",
+                "SW1.2",
+                "U1.7"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "connected": true,
+          "rows": [
+            {
+              "page": "P1",
+              "network": "NRST",
+              "pins": [
+                "C9.1",
+                "R7.2",
+                "SW1.2",
+                "U1.7"
+              ]
+            },
+            {
+              "page": "P2",
+              "network": "NRST",
+              "pins": [
+                "R301.2"
+              ]
+            }
+          ]
+        },
+        "changed": true
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "pin": "R301.1",
+      "before": null,
+      "after": {
+        "schematicNet": "3V3",
+        "schematicLocation": "P2.esch2:69",
+        "pads": [
+          {
+            "net": "3V3",
+            "location": "PCB1.epcb2:28633"
+          }
+        ]
+      }
+    },
+    {
+      "pin": "R301.2",
+      "before": null,
+      "after": {
+        "schematicNet": "NRST",
+        "schematicLocation": "P2.esch2:69",
+        "pads": [
+          {
+            "net": "GND",
+            "location": "PCB1.epcb2:28632"
+          }
+        ]
+      }
+    }
+  ],
+  "goal": {
+    "changes": [],
+    "additions": [
+      {
+        "designator": "R301",
+        "value": "10kΩ",
+        "pins": {
+          "1": "3V3",
+          "2": "NRST"
+        }
+      }
+    ]
+  },
+  "before": {
+    "project": "base/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "after": {
+    "project": "page-wrong/rev3-4layer/prompt-badge-4layer.eprj3"
+  },
+  "editorEvidence": "../cross-domain/multi-readbacks.json"
+}

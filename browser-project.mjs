@@ -1,4 +1,4 @@
-import { schematicSheet, extractSchematicText } from './schematic-core.mjs';
+import { schematicReader } from './schematic-core.mjs';
 import { boardPath, extractPcbText } from './pcb-core.mjs';
 
 // File objects come exclusively from the directory the user selected.
@@ -18,12 +18,12 @@ export async function readBrowserProject(fileList, includePcb = false) {
     return file.text();
   };
   const index = JSON.parse((await indexFile.text()).replace(/^\uFEFF/u, ''));
-  const spec = schematicSheet(index);
-  const sheetDir = prefix + spec.path.slice(0, spec.path.lastIndexOf('/') + 1);
-  if (entries.some(([path]) => path.slice(0, path.lastIndexOf('/') + 1) === sheetDir && /\.evar$/iu.test(path))) {
-    throw new Error('图页包含尚未支持的装配变体。');
-  }
-  const sch = extractSchematicText(index, await read(spec.path), source);
+  const reader = schematicReader(index, source);
+  const sheetDir = prefix + reader.directory;
+  reader.checkDirectory(entries.filter(([path]) => path.slice(0, path.lastIndexOf('/') + 1) === sheetDir)
+    .map(([path]) => path.slice(sheetDir.length)));
+  for (const sheet of reader.sheets) reader.append(sheet, await read(sheet.path));
+  const sch = reader.finish();
   if (!includePcb) return { sch };
   try {
     return { sch, pcb: extractPcbText(index, await read(boardPath(index)), source) };

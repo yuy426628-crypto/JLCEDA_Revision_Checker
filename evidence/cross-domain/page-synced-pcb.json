@@ -1,0 +1,31 @@
+{
+  "revision": "84560a02a06ae3804fc7fb548f816f890463e947",
+  "indexFilename": "prompt-badge-4layer.eprj3",
+  "pcbFile": "PCB1.epcb2",
+  "pcbFileSHA256": "f6c8a5facfde91306897ea7ca6af8fba1e25f95b9b7e21bbe4a0a82c923f6cfd",
+  "clientVersion": "4.1.100",
+  "boardUuid": "66ca923537ac7ac5",
+  "method": "Open an independent headless editor session. Compare every component instance and every physical pad tuple with pcb_PrimitiveComponent.getAll() and getAllPinsByPrimitiveId().",
+  "completeMatch": true,
+  "components": {
+    "matches": true,
+    "editorCount": 296,
+    "offlineCount": 296,
+    "editorSHA256": "a7e41063fc9ddbcd87b1e4c08c927aa80054d2333ef5e5920ce6141ad634de72",
+    "offlineSHA256": "a7e41063fc9ddbcd87b1e4c08c927aa80054d2333ef5e5920ce6141ad634de72"
+  },
+  "physicalPads": {
+    "matches": true,
+    "editorCount": 721,
+    "offlineCount": 721,
+    "editorSHA256": "a2778e1aca576462e58458d7d658b8b5401ca06975bff7d8dc1732e03258a8bf",
+    "offlineSHA256": "a2778e1aca576462e58458d7d658b8b5401ca06975bff7d8dc1732e03258a8bf"
+  },
+  "numberedEndpoints": 719,
+  "unassignedPhysicalPads": 24,
+  "namedLogicalNets": 74,
+  "noElectricalPads": 1,
+  "instancesWithoutEditorPadData": [
+    "U6"
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "upstream": "easyeda/using-easyeda-cli-to-design-pcb-with-ai",
+  "revision": "84560a02a06ae3804fc7fb548f816f890463e947",
+  "sourcePath": "board/rev3-4layer",
+  "method": "每个完整工程单独冷开。原理图引脚取自编辑器 Protel2 网表，PCB 焊盘取自编辑器 getAllPinsByPrimitiveId() 和 getState_Net()。三个版本的 P1、P2 完全相同，仅改变 PCB 上 R301 的放置或焊盘归网。",
+  "checks": [
+    {
+      "version": "page-missing",
+      "index": "page-missing/rev3-4layer/prompt-badge-4layer.eprj3",
+      "hashes": {
+        "prompt-badge-4layer.eprj3": "851e1a468bdf2a937c113f85701be9418071d98ad7af5ed4e6840b5e73a939b2",
+        "sch/Schematic1/P1.esch2": "6ed3b64d1b08b3db576a362b422436facc7264788edcd97d3e933894cb54024b",
+        "sch/Schematic1/P2.esch2": "265cabc574de1de6905f55a7b2dff6a35fc2637253ce8868da7cb81796e76362",
+        "pcb/PCB1.epcb2": "ab6fd08db502eb8dca88f7d6c970d05f62aeb06e6852c2352b286c19efce18f0"
+      },
+      "editor": {
+        "client": "4.1.100",
+        "pages": [
+          {
+            "name": "P1",
+            "uuid": "4eb6b3069cd84399"
+          },
+          {
+            "name": "P2",
+            "uuid": "b4544b42c3f9a37c"
+          }
+        ],
+        "pcb": "PCB1",
+        "pcbUuid": "66ca923537ac7ac5",
+        "instanceId": "b12caa5360071c1d",
+        "pins": [
+          {
+            "number": "1",
+            "net": "3V3",
+            "exportLine": "R7-1 0402WGF1002TCE-1 Input"
+          },
+          {
+            "number": "2",
+            "net": "NRST",
+            "exportLine": "R7-2 0402WGF1002TCE-2 Input"
+          }
+        ],
+        "pads": [
+          {
+            "number": "1",
+            "net": "3V3",
+            "padId": "b12caa5360071c1de13"
+          },
+          {
+            "number": "2",
+            "net": "NRST",
+            "padId": "b12caa5360071c1de12"
+          }
+        ],
+        "addedPullup": {
+          "designator": "R301",
+          "components": [
+            {
+              "id": "0eed3685838c220f",
+              "value": "10kΩ",
+              "page": "P2"
+            }
+          ],
+          "pins": [
+            {
+              "number": "1",
+              "net": "3V3",
+              "exportLine": "R301-1 0402WGF1002TCE-1 Input"
+            },
+            {
+              "number": "2",
+              "net": "NRST",
+              "exportLine": "R301-2 0402WGF1002TCE-2 Input"
+            }
+          ],
+          "pcbInstances": 0,
+          "pcbPlacements": []
+        }
+      }
+    },
+    {
+      "version": "page-synced",
+      "index": "page-synced/rev3-4layer/prompt-badge-4layer.eprj3",
+      "hashes": {
+        "prompt-badge-4layer.eprj3": "851e1a468bdf2a937c113f85701be9418071d98ad7af5ed4e6840b5e73a939b2",
+        "sch/Schematic1/P1.esch2": "6ed3b64d1b08b3db576a362b422436facc7264788edcd97d3e933894cb54024b",
+        "sch/Schematic1/P2.esch2": "265cabc574de1de6905f55a7b2dff6a35fc2637253ce8868da7cb81796e76362",
+        "pcb/PCB1.epcb2": "f6c8a5facfde91306897ea7ca6af8fba1e25f95b9b7e21bbe4a0a82c923f6cfd"
+      },
+      "editor": {
+        "client": "4.1.100",
+        "pages": [
+          {
+            "name": "P1",
+            "uuid": "4eb6b3069cd84399"
+          },
+          {
+            "name": "P2",
+            "uuid": "b4544b42c3f9a37c"
+          }
+        ],
+        "pcb": "PCB1",
+        "pcbUuid": "66ca923537ac7ac5",
+        "instanceId": "b12caa5360071c1d",
+        "pins": [
+          {
+            "number": "1",
+            "net": "3V3",
+            "exportLine": "R7-1 0402WGF1002TCE-1 Input"
+          },
+          {
+            "number": "2",
+            "net": "NRST",
+            "exportLine": "R7-2 0402WGF1002TCE-2 Input"
+          }
+        ],
+        "pads": [
+          {
+            "number": "1",
+            "net": "3V3",
+            "padId": "b12caa5360071c1de13"
+          },
+          {
+            "number": "2",
+            "net": "NRST",
+            "padId": "b12caa5360071c1de12"
+          }
+        ],
+        "addedPullup": {
+          "designator": "R301",
+          "components": [
+            {
+              "id": "0eed3685838c220f",
+              "value": "10kΩ",
+              "page": "P2"
+            }
+          ],
+          "pins": [
+            {
+              "number": "1",
+              "net": "3V3",
+              "exportLine": "R301-1 0402WGF1002TCE-1 Input"
+            },
+            {
+              "number": "2",
+              "net": "NRST",
+              "exportLine": "R301-2 0402WGF1002TCE-2 Input"
+            }
+          ],
+          "pcbInstances": 1,
+          "pcbPlacements": [
+            {
+              "instanceId": "98c5b5b1ca0ef9f5",
+              "footprintUuid": "a2cd2b31b9d65ecb",
+              "x": 1450,
+              "y": -1500,
+              "pads": [
+                {
+                  "number": "2",
+                  "net": "NRST",
+                  "padId": "98c5b5b1ca0ef9f5e12"
+                },
+                {
+                  "number": "1",
+                  "net": "3V3",
+                  "padId": "98c5b5b1ca0ef9f5e13"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "version": "page-wrong",
+      "index": "page-wrong/rev3-4layer/prompt-badge-4layer.eprj3",
+      "hashes": {
+        "prompt-badge-4layer.eprj3": "851e1a468bdf2a937c113f85701be9418071d98ad7af5ed4e6840b5e73a939b2",
+        "sch/Schematic1/P1.esch2": "6ed3b64d1b08b3db576a362b422436facc7264788edcd97d3e933894cb54024b",
+        "sch/Schematic1/P2.esch2": "265cabc574de1de6905f55a7b2dff6a35fc2637253ce8868da7cb81796e76362",
+        "pcb/PCB1.epcb2": "f4136194b8edecda5abac24a91554412a3f0ff8a00d685cd95e9f34fe97b7d7c"
+      },
+      "editor": {
+        "client": "4.1.100",
+        "pages": [
+          {
+            "name": "P1",
+            "uuid": "4eb6b3069cd84399"
+          },
+          {
+            "name": "P2",
+            "uuid": "b4544b42c3f9a37c"
+          }
+        ],
+        "pcb": "PCB1",
+        "pcbUuid": "66ca923537ac7ac5",
+        "instanceId": "b12caa5360071c1d",
+        "pins": [
+          {
+            "number": "1",
+            "net": "3V3",
+            "exportLine": "R7-1 0402WGF1002TCE-1 Input"
+          },
+          {
+            "number": "2",
+            "net": "NRST",
+            "exportLine": "R7-2 0402WGF1002TCE-2 Input"
+          }
+        ],
+        "pads": [
+          {
+            "number": "1",
+            "net": "3V3",
+            "padId": "b12caa5360071c1de13"
+          },
+          {
+            "number": "2",
+            "net": "NRST",
+            "padId": "b12caa5360071c1de12"
+          }
+        ],
+        "addedPullup": {
+          "designator": "R301",
+          "components": [
+            {
+              "id": "0eed3685838c220f",
+              "value": "10kΩ",
+              "page": "P2"
+            }
+          ],
+          "pins": [
+            {
+              "number": "1",
+              "net": "3V3",
+              "exportLine": "R301-1 0402WGF1002TCE-1 Input"
+            },
+            {
+              "number": "2",
+              "net": "NRST",
+              "exportLine": "R301-2 0402WGF1002TCE-2 Input"
+            }
+          ],
+          "pcbInstances": 1,
+          "pcbPlacements": [
+            {
+              "instanceId": "98c5b5b1ca0ef9f5",
+              "footprintUuid": "a2cd2b31b9d65ecb",
+              "x": 1450,
+              "y": -1500,
+              "pads": [
+                {
+                  "number": "2",
+                  "net": "GND",
+                  "padId": "98c5b5b1ca0ef9f5e12"
+                },
+                {
+                  "number": "1",
+                  "net": "3V3",
+                  "padId": "98c5b5b1ca0ef9f5e13"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

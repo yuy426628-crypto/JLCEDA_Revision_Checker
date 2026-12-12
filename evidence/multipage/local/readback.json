@@ -1,0 +1,95 @@
+{
+  "indexFilename": "DividerFilter.eprj3",
+  "indexSHA256": "1af5faafbc3e8c5f22574a5da9ac4b1de4e8c2f39f2d8aeaddd250fe38b6b8b5",
+  "revision": "local",
+  "clientVersion": "4.1.100",
+  "completeMatch": true,
+  "pages": [
+    {
+      "name": "P1",
+      "uuid": "52f89f2afe281235",
+      "sha256": "25519a4a74f7241ef6de4ece5cc1a084f9069925385618a209e49dca1d1aebf4"
+    },
+    {
+      "name": "P2",
+      "uuid": "5a5c500be588bcf6",
+      "sha256": "bfce33800cbd38d3329b76018044e9868cb761f315a47ccc3417fc70aa11b37c"
+    }
+  ],
+  "samePages": true,
+  "localPrefixes": {
+    "P1": "$2$",
+    "P2": "$1$"
+  },
+  "inventory": [
+    {
+      "designator": "R1",
+      "page": "P1",
+      "value": "10kΩ",
+      "pins": [
+        "2",
+        "1"
+      ]
+    },
+    {
+      "designator": "R2",
+      "page": "P1",
+      "value": "10kΩ",
+      "pins": [
+        "2",
+        "1"
+      ]
+    },
+    {
+      "designator": "TP1",
+      "page": "P1",
+      "value": null,
+      "pins": [
+        "1"
+      ]
+    },
+    {
+      "designator": "C1",
+      "page": "P2",
+      "value": "100nF",
+      "pins": [
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "sameValues": true,
+  "method": "Editor component/pin API and Protel2 export vs offline .esch2 extraction. Pin numbers absent from Protel2 are included as singleton groups.",
+  "rawNetlistSHA256": "e6f4226222d8ebcf4bdd6f637ca8dc8aee2ba1f6a7aaab38dcd4565c34216329",
+  "exportedGroups": 5,
+  "exportedPins": 7,
+  "pinsAbsentFromExport": 0,
+  "explicitNamesChecked": 5,
+  "explicitNameDifferences": 0,
+  "checks": {
+    "components": {
+      "editorCount": 4,
+      "offlineCount": 4,
+      "editorSHA256": "b05f70be01ca4e76b0ad79f43e1c9734711e122940b5a7b0e01ef9b7dc431292",
+      "offlineSHA256": "b05f70be01ca4e76b0ad79f43e1c9734711e122940b5a7b0e01ef9b7dc431292",
+      "editorOnly": 0,
+      "offlineOnly": 0
+    },
+    "pins": {
+      "editorCount": 7,
+      "offlineCount": 7,
+      "editorSHA256": "64c028a3236cb0bedfc7a600dd138d249886de393b83ca18dc2c24489cee9853",
+      "offlineSHA256": "64c028a3236cb0bedfc7a600dd138d249886de393b83ca18dc2c24489cee9853",
+      "editorOnly": 0,
+      "offlineOnly": 0
+    },
+    "endpointGroups": {
+      "editorCount": 5,
+      "offlineCount": 5,
+      "editorSHA256": "61415d65b58a3ddb4f29051c9d6cdbca17abd9cb6235827bc08d5b837500d456",
+      "offlineSHA256": "61415d65b58a3ddb4f29051c9d6cdbca17abd9cb6235827bc08d5b837500d456",
+      "editorOnly": 0,
+      "offlineOnly": 0
+    }
+  }
+}

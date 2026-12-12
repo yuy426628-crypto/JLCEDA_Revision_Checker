@@ -11,6 +11,10 @@ jobs:
         with:
           node-version: '24'
       - run: node --test
+      - name: Rebuild the two-page source projects byte for byte
+        run: |
+          node scripts/create-multipage-cases.mjs "$RUNNER_TEMP/multipage"
+          diff -ru examples/multipage "$RUNNER_TEMP/multipage"
       - name: Fetch the reference design at the tested revision
         uses: actions/checkout@v4
         with:

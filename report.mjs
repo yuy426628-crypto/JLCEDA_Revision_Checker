@@ -1,0 +1,92 @@
+// JSON and Markdown use the same evidence in Node and in the browser.
+export function reportData(result, before, after, goal, formatPath = path => path) {
+  const snapshot = ({ source, components, nets, pages }) => ({
+    project: formatPath(source),
+    ...(pages?.length > 1 ? { pages } : {}),
+    components: components.map(({ designator, value, source: location, pins, page }) => ({
+      designator, value, location, pins, ...(page ? { page } : {})
+    })),
+    nets
+  });
+  return { ...result, goal, before: snapshot(before), after: snapshot(after) };
+}
+
+export function scopeText(scope) {
+  return scope.pages.join('、') + ' · 网络标签跨页连接' + (scope.netLabelCrossPageConnection ? '开启' : '关闭');
+}
+
+export function signalState(side) {
+  if (side.connected) return '跨页相连';
+  if (!side.rows.length) return '无该网络';
+  return new Set(side.rows.map(row => row.page)).size > 1 ? '分属不同网络' : '仅在单页';
+}
+
+// Treat all project strings as data, even when a report is opened in a
+// Markdown renderer that supports linked resources or raw HTML.
+const safe = text => String(text).replace(/[\r\n]+/gu, ' ').replace(/&/gu, '&amp;')
+  .replace(/</gu, '&lt;').replace(/>/gu, '&gt;').replace(/([\\`*_\[\]])/gu, '\\$1');
+
+function describe(project) {
+  const endpoints = project.components.reduce((count, part) => count + part.pins.length, 0);
+  return `${project.components.length} 个元件，${endpoints} 个引脚`;
+}
+
+function signalText(side) {
+  const rows = side.rows.map(row => `${row.page} / ${row.network}（${row.pins.join('、')}）`);
+  return [signalState(side), ...rows].join(' · ');
+}
+
+function pointText(point, withPcb) {
+  if (!point) return '无该端点';
+  const sch = `原理图 ${point.schematicNet || '无名'}（${point.schematicLocation ?? '无位置'}）`;
+  if (!withPcb) return sch;
+  const pads = point.pads?.map(p => (p.net || '无网络') + '（' + p.location + '）').join('、');
+  return sch + '，PCB ' + (pads || '无对应焊盘');
+}
+
+export function markdown(result, goalPath) {
+  const { before, after, crossPage, pcb, schematic } = result;
+  const lines = [pcb ? '# 原理图与 PCB 改版检查报告' : '# 原理图改版检查报告',
+    '', '**结论：' + safe(result.verdict) + '**', ''];
+  if (before && after) {
+    lines.push('- 改前工程：' + safe(before.project), '- 改后工程：' + safe(after.project));
+    if (before.components && after.components) {
+      lines.push(`- 提取数量：改前 ${describe(before)}，改后 ${describe(after)}`);
+    }
+  }
+  if (goalPath) lines.push('- 改版目标：' + safe(goalPath));
+  else if (result.goal) lines.push('- 改版目标：' + safe(JSON.stringify(result.goal)));
+  for (const [title, entries] of [
+    ['已达到的目标', result.expected], ['未达到的目标', result.missing],
+    ['额外改动', result.extra], ['证据缺口', result.issues]
+  ]) {
+    if (entries?.length) lines.push('', '## ' + title, '', ...entries.map(entry => '- ' + safe(entry)));
+  }
+  if (crossPage) {
+    lines.push('', '## 跨页网络', '', '- 改前：' + safe(scopeText(crossPage.before)),
+      '- 改后：' + safe(scopeText(crossPage.after)));
+    for (const signal of crossPage.signals) {
+      lines.push('', '### ' + safe(signal.name) + (signal.changed ? '（有变化）' : '（保持一致）'), '',
+        '- 改前：' + safe(signalText(signal.before)), '- 改后：' + safe(signalText(signal.after)));
+    }
+  }
+  if (pcb) {
+    lines.push('', '## PCB 焊盘网络同步', '',
+      `原理图目标：${safe(schematic.verdict)}。PCB 增量核对：${safe(pcb.verdict)}。`,
+      `逐脚可比端点：改前 ${pcb.coverage.before.comparableEndpoints}，改后 ${pcb.coverage.after.comparableEndpoints}。`);
+    for (const [title, group] of [['沿用的历史差异', pcb.baseline], ['本次已修复', pcb.resolved],
+      ['映射范围说明', pcb.observations]]) {
+      if (group.length) lines.push('', '### ' + title, '', ...group.map(entry => '- ' + safe(entry)));
+    }
+    lines.push('', 'PCB 结论仅覆盖本次改版的焊盘网络分配。铜箔连通性和布线规则需另行核验。');
+  } else if (result.verdict === '符合' && !result.extra.length) {
+    lines.push('', '受检元件参数和引脚连接均符合本次改版目标。');
+  }
+  if (result.endpoints?.length) {
+    lines.push('', '## 端点与原始记录位置', '');
+    for (const row of result.endpoints) {
+      lines.push('- ' + safe(`${row.pin}：改前 ${pointText(row.before, pcb)}，改后 ${pointText(row.after, pcb)}。`));
+    }
+  }
+  return lines.join('\n');
+}

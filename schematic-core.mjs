@@ -1,15 +1,35 @@
-export function schematicSheet(project) {
+export function schematicSheets(project) {
   const sheets = Object.entries(project.profile?.sheets ?? {});
-  if (sheets.length !== 1) throw new Error('首版需要索引中有且仅有一张原理图页');
-  const [[uuid, sheet]] = sheets;
-  const schematic = project.profile.schematics?.[sheet.schematic_uuid]?.name;
-  for (const name of [schematic, sheet.title]) {
-    if (!name || name === '.' || name === '..' || /[\\/:]/u.test(name)) {
-      throw new Error('工程索引中的原理图目录或图页名无效');
-    }
+  if (!sheets.length) throw new Error('工程索引中没有原理图页');
+  const schematicUuid = sheets[0][1]?.schematic_uuid;
+  const schematic = project.profile.schematics?.[schematicUuid];
+  if (!schematic || Object.keys(project.profile.schematics).length !== 1 ||
+      sheets.some(([, sheet]) => sheet?.schematic_uuid !== schematicUuid)) {
+    throw new Error('仅支持同一张原理图下的平级图页，无法合并多原理图或多板工程');
   }
-  const fileName = sheet.title + '.esch2';
-  return { uuid, fileName, path: ['sch', schematic, fileName].join('/') };
+  if (Object.keys(project.profile.blockSymbols ?? {}).length) {
+    throw new Error('工程含层次图块，无法确认跨层网络');
+  }
+  const across = project.config?.settings?.UNIVERSAL?.data?.netLabelCrossPageConnection;
+  if (sheets.length > 1 && typeof across !== 'boolean') {
+    throw new Error('缺少明确的跨页网络标签设置 netLabelCrossPageConnection');
+  }
+  const paths = new Set();
+  return sheets.sort((a, b) => (a[1].zIndex ?? 0) - (b[1].zIndex ?? 0)).map(([uuid, sheet]) => {
+    if (!uuid || sheet.uuid !== uuid || schematic.uuid !== schematicUuid) {
+      throw new Error('工程索引的原理图或图页 UUID 不一致');
+    }
+    for (const name of [schematic.name, sheet.title]) {
+      if (typeof name !== 'string' || !name.trim() || /[\\/:\x00-\x1f]|[. ]$/u.test(name)) {
+        throw new Error('工程索引中的原理图目录或图页名无效');
+      }
+    }
+    const fileName = sheet.title + '.esch2';
+    const path = ['sch', schematic.name, fileName].join('/');
+    if (paths.has(path.toLowerCase())) throw new Error('工程索引中有重名图页 ' + fileName);
+    paths.add(path.toLowerCase());
+    return { uuid, schematicUuid, title: sheet.title, path, fileName, local: across === false };
+  });
 }
 
 function parseSheet(text, uuid) {
@@ -70,6 +90,10 @@ class Connections {
   pins = new Map();
   labels = new Map();
 
+  constructor(localPage) {
+    this.localPage = localPage;
+  }
+
   point(x, y) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('网络中有无效坐标');
     x = cleanCoordinate(x);
@@ -94,10 +118,13 @@ class Connections {
     this.parents.set(this.root(a), this.root(b));
   }
 
-  label(point, name) {
+  label(point, name, global = false) {
     if (typeof name !== 'string' || !name.trim()) return;
-    if (this.labels.has(name)) this.connect(point, this.labels.get(name));
-    this.labels.set(name, point);
+    // Scope belongs to each label, not to the spelling of a net anywhere else.
+    const page = global ? null : this.localPage;
+    const key = JSON.stringify([page, name]);
+    if (this.labels.has(key)) this.connect(point, this.labels.get(key).point);
+    this.labels.set(key, { point, name, page });
   }
 
   wire(paths, name) {
@@ -131,11 +158,13 @@ class Connections {
       if (!groups.has(key)) groups.set(key, { name: '', pins: [] });
       groups.get(key).pins.push(pin);
     }
-    for (const [name, point] of this.labels) {
+    for (const { name, point, page } of this.labels.values()) {
       const group = groups.get(this.root(point));
       if (!group) continue;
-      if (group.name && group.name !== name) issues.push(`同一电气连接有多个网络名 ${group.name}、${name}`);
-      group.name = name;
+      const qualified = page ? page + '::' + name : name;
+      if (group.name && group.name !== qualified) issues.push(`同一电气连接有多个网络名 ${group.name}、${qualified}`);
+      group.name = qualified;
+      if (page) Object.assign(group, { localName: name, page });
     }
     return [...groups.values()].map(group => ({ ...group, pins: group.pins.sort() }));
   }
@@ -164,16 +193,17 @@ function pinPoint(net, instance, pin) {
   return net.point(instance.x + (instance.isMirror ? -x : x), instance.y + y);
 }
 
-export function extractSchematicText(project, text, source) {
-  const { uuid, fileName } = schematicSheet(project);
+function readPage({ uuid, fileName, schematicUuid, title, local }, text) {
   const { docs, page } = parseSheet(text, uuid);
+  const meta = page.records.find(r => r.type === 'META')?.data;
+  if (meta?.schematic !== schematicUuid || meta.title !== title) throw new Error('图页名称或所属原理图与索引不符');
   const symbols = new Map(docs.filter(d => d.docType === 'SYMBOL').map(d => [d.uuid, d]));
   const libraryMeta = new Map(docs.filter(d => ['FOOTPRINT', 'DEVICE'].includes(d.docType))
     .map(d => [d.uuid, d.records.find(r => r.type === 'META')?.data]));
   const issues = [];
   const components = [];
   const seen = new Set();
-  const net = new Connections();
+  const net = new Connections(local ? title : null);
   // 4.1 stores LINE children by WIRE id; older exports use WIRE.dots.
   const wireSegments = new Map(page.records.filter(r => r.type === 'WIRE').map(r => [r.id, []]));
   for (const { type, data, line } of page.records) {
@@ -211,7 +241,7 @@ export function extractSchematicText(project, text, source) {
       if (symbolType === 18) {
         const name = attrs.get('Global Net Name') ?? attrs.get('NET');
         if (!name || pinRows.length !== 1) issues.push(`网络标识 ${r.id} 缺少唯一连接点或网名`);
-        net.label(point, name);
+        net.label(point, name, true);
         continue;
       }
       const override = page.attrs.get(r.id + '-' + pin.id) ?? page.attrs.get(r.id + pin.id);
@@ -239,12 +269,78 @@ export function extractSchematicText(project, text, source) {
         if (!footprint) issues.push(`${designator} 缺少引用的封装定义`);
         else attributes.Footprint = footprint.source || footprint.title;
       }
-      components.push({ designator, value, attributes, pins: pins.sort(), source: fileName + ':' + r.line });
+      components.push({ designator, value, attributes, pins: pins.sort(), source: fileName + ':' + r.line,
+        uid: attrs.get('Unique ID') });
     }
   }
   if (docs.some(d => ['INSTANCE', 'VARIANT'].includes(d.docType))) issues.push('工程包含未支持的实例或变体覆盖');
-  if (!components.length) issues.push('图页中没有可供比较的元件');
-  const pageInfo = project.profile.sheets[uuid];
-  const boardUuid = project.profile.schematics[pageInfo.schematic_uuid].board;
-  return { source, boardUuid, components, nets: net.groups(issues), issues: [...new Set(issues)] };
+  return { components, nets: net.groups(issues), issues };
+}
+
+// Parse and release one page at a time. Never share geometric coordinates or
+// implicit (unnamed) networks between pages, even if their drawings overlap.
+export function schematicReader(project, source) {
+  const sheets = schematicSheets(project);
+  const boardUuid = project.profile.schematics[sheets[0].schematicUuid].board;
+  const components = [], nets = [], issues = [], pages = [];
+  const refs = new Map(), ids = new Map(), named = new Map();
+  const directory = sheets[0].path.slice(0, -sheets[0].fileName.length);
+  function checkDirectory(files) {
+    const expected = new Set(sheets.map(s => s.fileName));
+    for (const name of files) {
+      if (/\.evar$/iu.test(name)) throw new Error('图页包含尚未支持的装配变体 ' + name);
+      if (/\.esch2$/iu.test(name) && !expected.delete(name)) throw new Error('发现未索引或重复的图页 ' + name);
+    }
+    if (expected.size) throw new Error('工程缺少图页 ' + [...expected].join('、'));
+  }
+  function append(sheet, text) {
+    if (sheets[pages.length] !== sheet) throw new Error('读取的图页与工程索引不符');
+    let data;
+    try { data = readPage(sheet, text); }
+    catch (error) { throw new Error(sheet.fileName + '：' + error.message); }
+    const { title: page, fileName } = sheet;
+    pages.push({ name: page, fileName, componentCount: data.components.length });
+    for (const problem of data.issues) issues.push(fileName + '：' + problem);
+    for (const { uid, ...part } of data.components) {
+      const key = part.designator.toUpperCase();
+      if (refs.has(key)) issues.push(`位号 ${part.designator} 重复出现于 ${refs.get(key)} 和 ${part.source}`);
+      refs.set(key, part.source);
+      if (uid && ids.has(uid)) issues.push(`元件 Unique ID 重复出现于 ${ids.get(uid)} 和 ${part.source}`);
+      if (uid) ids.set(uid, part.source);
+      if (sheets.length > 1) part.page = page;
+      components.push(part);
+    }
+    for (const group of data.nets) {
+      const found = named.get(group.name);
+      if (found && (found.page || group.page)) {
+        issues.push('局部网名与其他网络标识冲突 ' + group.name);
+      } else if (found) {
+        for (const pin of group.pins) found.pins.push(pin);
+        continue;
+      }
+      nets.push(group);
+      if (group.name) named.set(group.name, group);
+    }
+  }
+  function finish() {
+    if (pages.length !== sheets.length) throw new Error('原理图页未全部读取');
+    if (!components.length) issues.push('图页中没有可供比较的元件');
+    for (const group of nets) group.pins.sort();
+    return { source, boardUuid, components, nets, issues: [...new Set(issues)], pages,
+      netLabelCrossPageConnection: !sheets[0].local };
+  }
+  return { sheets, directory, checkDirectory, append, finish };
+}
+
+// Single-text callers must never accidentally accept a partial project.
+export function schematicSheet(project) {
+  const sheets = schematicSheets(project);
+  if (sheets.length !== 1) throw new Error('多页工程需要逐页读取全部图页');
+  return sheets[0];
+}
+
+export function extractSchematicText(project, text, source) {
+  const reader = schematicReader(project, source);
+  reader.append(reader.sheets[0], text);
+  return reader.finish();
 }
