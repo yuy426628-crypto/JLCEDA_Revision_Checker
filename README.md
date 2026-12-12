@@ -6,6 +6,10 @@
 
 ## 不装软件也能复核
 
+[![跨页断开与四层板错网演示，含中文旁白](demo/pages-poster.png)](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/demo/pages.mp4)
+
+[观看 1 分 40 秒中文解说](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/demo/pages.mp4) · [查看演示数据与生成方法](demo/视频简介.md)
+
 用新版 Edge 或 Chrome 打开[工作台](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html)，或从仓库下载 [offline.html](offline.html) 后双击。离线版把检查程序、示例和实测报告放在同一个文件内，页面禁止联网请求。首次试用可以先点「运行示例」，检查自己的工程时分别选择改版前后的完整目录，填写位号、原值和目标值。工作台可按页名、网络名或引脚筛选，点击引脚即可查看相关证据。报告可保存为 Markdown 或 JSON。
 
 **两份工程的图页文件完全相同，连接也会改变。** [试跑关闭跨页标签的案例](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html?demo=local)，查看第二页的滤波电容如何脱离第一页的分压输出。再[对照全局网络标识](https://yuy426628-crypto.github.io/JLCEDA_Revision_Checker/review.html?demo=global)，同样关掉跨页标签时，连接仍然成立。[五份双页完整工程与编辑器读回](docs/跨页网络验证.md)
